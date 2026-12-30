@@ -1,0 +1,4 @@
+-r requirements.txt
+pytest==9.2.0
+thop==0.1.4
+ptflops==0.7.5

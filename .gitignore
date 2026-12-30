@@ -1,0 +1,46 @@
+# Python
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.ipynb_checkpoints/
+
+# Secrets & environment
+.env
+.env.*
+*.pem
+*.key
+kaggle.json
+huggingface_token*
+
+# Scratch & temporary files
+scratch/
+tmp/
+
+# Raw / cached datasets (manifest.csv and excluded.txt ARE committed)
+data/raw/
+data/cache/
+data/contact_sheets/
+data/night_val/
+data/**/*.jpg
+data/**/*.jpeg
+data/**/*.png
+data/**/*.webp
+data/**/*.bmp
+data/**/*.tif
+data/**/*.tiff
+
+# Intermediate training checkpoints (final.pt, final.onnx, decision.json ARE committed)
+models/*
+!models/.gitkeep
+!models/final.pt
+!models/final.onnx
+!models/decision.json
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
