@@ -38,3 +38,44 @@
 - `tests/test_inference.py` exports with `dynamo=False`, producing 6 PyTorch deprecation warnings; verify `dynamo=True` with single-file weights in Phase 4 export.
 - Human action before Phase 1/submission (`PLAN.md` Section 12): verify official task number ("Task 2" vs "Task H2").
 - `PLAN.md` Section 9 still mentions the original unverified FP16 note (`3,847,923 -> 1,952,107 bytes`); actual trained checkpoint FP16 size will be measured in Phase 6.
+
+## 2026-12-30 — Phase 1 (Step 1): Push & Source Verification
+- Pushed Phase 0 commit `d20d63a` to `origin main` (`https://github.com/CelexZenith/Small_enuf.git`).
+- Queried live metadata APIs (no images downloaded) via `scratch/probe_sources.py` and `scratch/probe_sources2.py`:
+  - `Rapidata/Animals-10`: GPL-2.0, 23,554 rows, widths 60–300 px (mean 288.3, median 300.0), single parquet `data/train-00000-of-00001.parquet` (318.5 MB). Counts: Butterfly 1,603; Cat 1,199; Chicken 2,993; Cow 1,797; Dog 4,811; Elephant 1,037; Horse 2,598; Sheep 1,376; Spider 4,340; Squirrel 1,800.
+  - Mendeley `fwm6z9tv3f` (`10.17632/fwm6z9tv3f.1`): CC BY 4.0, *Annotated Object Detection Dataset of Five Herbivorous Animal Classes* (Buffalo, Camel, Cow, Goat, Sheep; claims 10,000 images). Files: `Animal Detection.v1i.yolov8.zip` (560.4 MB) and `Dataset.rar` (554.3 MB). Per-class counts not exposed via public API; `.v1i.yolov8` filename suggests possible Roboflow pre-augmentation — inspect and deduplicate carefully after download.
+  - Open Images V7: annotations CC BY 4.0, images listed CC BY 2.0 (verify per image). Verified all target boxable classes in `oidv7-class-descriptions-boxable.csv` (602 rows); confirmed no Buffalo/Donkey and `Cattle` (`/m/01xq0k1`) instead of `Cow` (plus separate `Bull`). Annotation CSV sizes: val 25.1 MB, test 77.5 MB, train 2.26 GB.
+  - iNaturalist API (live taxon IDs verified — `search_web` had given wrong IDs): `Bubalus bubalis` 81925 (5,197 obs / 2,433 RG, 2,624 captive), `Equus asinus` 148030 (11,777 / 5,035 RG), `Sus scrofa` 42134 excl. `Sus scrofa domesticus` 324492 (45,346 / 36,050 RG), `Sus scrofa domesticus` 324492 (7,094 / 1,773 RG), `Capra hircus` 123070 (22,860 / 6,780 RG), `Bos taurus` 74113 (42,448 / 4,179 RG), `Ovis aries` 121578 (19,890 / 3,077 RG), `Equus caballus` 209233 (35,681 / 11,249 RG), `Canis familiaris` 47144 (104,056 / 21,251 RG), `Felis catus` 118552 (141,025 / 75,000 RG), `Gallus gallus` 882 is Red Junglefowl (domestic chicken variety is `505478`), `Camelus` 42232 (5,427 / 1,577 RG).
+- Open / waiting for human approval before downloading images.
+
+## 2026-12-31 — Phase 1 (Step 2): Download, Manifest, Dedup, Split, Contact Sheets
+- Installed `pyarrow==27.0.0` (pinned in `requirements.txt`).
+- Wrote `scripts/download_data.py` and `scripts/build_manifest.py`; added `test_real_manifest_has_no_leakage_if_present` to `tests/test_splits.py`.
+- Downloaded all 4 sources (14,313 readable images >= 64 px recorded in `_meta.jsonl`):
+  - `rapidata`: 5,000
+  - `mendeley`: 2,100 (pre-cap dedup on Roboflow `.rf.` base name + SHA-1 + pHash<=4)
+  - `openimages` (val+test): 3,263
+  - `inaturalist`: 3,950 (CC0/CC-BY/CC-BY-NC, 1 photo/obs; `wild boar` excl. `Sus scrofa domesticus` 324492, `quality_grade=research`; domestic `chicken` 505478)
+- **Important Mendeley finding (`README.roboflow.txt`):** `Animal Detection.v1i.yolov8.zip` is a Roboflow export (`education-mo9rx/animal-detection-ptcnf`, 10,756 images) stretched to 640x640, auto-contrasted, and pre-augmented to 3 rotated/sheared/brightness variants per source image. Deduping on `rf_base` + SHA-1 + pHash<=4 prevented filling caps with duplicate variants.
+- Built `data/manifest.csv` (14,168 rows), `results/data_counts.csv`, and 22 contact sheets in `data/contact_sheets/`:
+  - Familiar: 10,118 raw -> 10,000 kept (dups=116, conflicts=2). Per class: `buffalo` 1,049 (in=449, md=600), `cat` 1,189 (in=248, oi=350, rp=591), `chicken` 1,037 (in=250, oi=196, rp=591), `cow` 1,518 (in=298, md=300, oi=350, rp=570), `dog` 1,197 (in=248, oi=350, rp=599), `goat` 999 (in=300, md=600, oi=99), `horse` 1,235 (in=298, oi=350, rp=587), `pig` 554 (in=396, oi=158), `sheep` 1,222 (in=300, md=300, oi=65, rp=557).
+  - Exposure: 1,640 -> 1,620 (dups=20). `butterfly` 345, `elephant` 339, `rabbit` 240, `spider` 348, `squirrel` 348.
+  - Tune: 1,037 -> 1,034 (dups=3). `bear` 235, `camel` 648 (in=348, md=300), `fox` 106, `zebra` 45.
+  - Sealed: 1,518 -> 1,514 (dups=4). `deer` 318, `donkey` 400, `monkey` 400, `wild boar` 396.
+- Verified:
+  - Leakage check: **PASS (0 violations)** across all pools and splits.
+  - Phase 1 floor check: **PASS** (all 9 familiar classes >= 200; range 554–1,518; >= 2 sources each).
+  - `pytest -v tests/test_splits.py`: **6 passed** (including real `data/manifest.csv` leakage test).
+- Open issues / human audit needed before Phase 2:
+  - Human must review all 22 contact sheets in `data/contact_sheets/`, list any toys/drawings/meat/carcasses/mislabels in `data/excluded.txt`, then re-run `scripts/build_manifest.py`.
+  - Class imbalance ratio `cow` (1,518) / `pig` (554) = **2.74x > 2x**, so Phase 2/3 training must use class weights per `PLAN.md` Section 6.1.
+  - Tune-pool classes `fox` (106) and `zebra` (45) are below the 200–500 target (from Open Images val+test alone); optionally top up from iNaturalist or OI `train` before starting Phase 2.
+
+### Contact-sheet spot-check (4 Mendeley-heavy non-sealed sheets inspected)
+- Inspected `familiar_buffalo.jpg`, `familiar_goat.jpg`, `familiar_cow.jpg`, `tune_camel.jpg` (sealed sheets left for human review per rule 1).
+- Systemic issues flagged for human audit across all 22 sheets:
+  - **iNaturalist non-animal / distant shots:** goat skull/skeleton (`in:obs_420986689`), camel scat/droppings (`in:obs_411139396`, `in:obs_398068813`, `in:obs_401195150`), distant landscape/tiny dots (`in:obs_406877324`, `in:obs_415932453`, `in:obs_420184693`, `in:obs_416120050`).
+  - **Mendeley Roboflow export:** rotated/sheared crops with black triangular padding corners; `buffalo` contains many similar close-up shots of collared/tethered animals in the same barn environment (source-style bias risk — cross-source diagnostic in Phase 5 will be valuable).
+  - **Open Images `Cattle` / `Goat`:** includes American bison (`oi:test_8d373d636e47`, `oi:test_11286c4b5309`, `oi:test_5fa8cb0d0289`), historical B&W photos (`oi:test_046e7288c50e`), and an oryx/antelope in `goat` (`oi:test_f9fa896c4d2b`).
+  - **Rapidata/Animals-10:** contains white-background stock cutouts (`rp:row_6036`, `rp:row_6706`, `rp:row_6664`, `rp:row_6635`) and watermarked stock photos (`rp:row_6957`).
+  - Note: contact-sheet caption tags are truncated to 20 chars for long Mendeley filenames; consider adding a grid-index sidecar before/during human cleanup.

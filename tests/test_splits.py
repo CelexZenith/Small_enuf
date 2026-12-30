@@ -125,3 +125,17 @@ def test_filter_and_check_leakage_catch_cross_split_and_pool_leaks() -> None:
     )
     assert [r["source_id"] for r in kept] == ["6"]
     assert {r["source_id"] for r in dropped} == {"4", "5"}
+
+
+def test_real_manifest_has_no_leakage_if_present() -> None:
+    import csv
+    from pathlib import Path
+
+    manifest_path = Path(__file__).resolve().parent.parent / "data" / "manifest.csv"
+    if not manifest_path.exists():
+        return
+    with manifest_path.open("r", encoding="utf-8", newline="") as f:
+        rows = list(csv.DictReader(f))
+    assert len(rows) > 0
+    violations = check_leakage(rows)
+    assert violations == [], f"Leakage found in data/manifest.csv: {violations[:10]}"

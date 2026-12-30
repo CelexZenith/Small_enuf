@@ -11,3 +11,4 @@ scipy==1.18.1
 onnx==1.24.0
 onnxscript==0.7.2
 onnxruntime==1.32.0
+pyarrow==27.0.0
