@@ -159,3 +159,16 @@
   - End-to-end (ONNX): **4.557 ms** mean (med 4.456, p95 5.420)
 - `pytest -v`: **22 passed, 0 failed**.
 - Waiting for human approval before committing and tagging `frozen` (then Phase 5 `final_eval.py`).
+
+## 2026-12-31 — Phase 5 Complete: Single Sealed Final Evaluation
+- Added `src/degrade.py`, `src/gradcam.py`, and `scripts/final_eval.py` (refuses to re-run once `results/sealed_eval.json` exists).
+- Verified `scripts/final_eval.py --dry-run` on `val` + `tune` (5m 5s; wrote only to `scratch/final_eval_dry_run/`). Caught a Mendeley mislabeled cow/buffalo in `tune/camel` (`mendeley_00280.jpg`) and 3 sheared near-duplicate camel photos.
+- Verified `models/` matched `frozen` tag (`git diff --stat frozen -- models/` empty).
+- Executed **single real sealed evaluation** (`familiar test` = 1,573, `sealed` = 1,514: `deer` 318, `monkey` 400, `donkey` 400, `wild boar` 396; 32m 12s on `i7-13620H` CPU):
+  - **`C1_seed44` (frozen):** acc **0.6465**, macro F1 **0.6448**, unnec-record **10.24%** (per-class: `chicken` 5.8% to `pig` 15.4%), missed-unfamiliar **75.43%**, AUROC **0.7237**, FPR@95TPR **0.7088**.
+  - **`A0_seed42` (baseline, same split):** acc **0.4698**, macro F1 **0.4656**, unnec-record **10.17%**, missed-unfamiliar **81.37%**, AUROC **0.6438**, FPR@95TPR **0.8646**.
+  - Sealed miss rate per class (95% bootstrap CI): `wild boar` **61.6%** [56.8, 66.2], `donkey` **71.0%** [66.5, 75.5], `deer` **78.6%** [73.9, 83.0], `monkey` **91.0%** [88.3, 93.8].
+  - Sealed miss rate by source: `inaturalist` **66.3%** [62.9, 69.6] vs `openimages` **85.5%** [82.9, 88.0].
+  - Synthetic degradation sweep: strictly fail-safe (`bright_1.0→0.05` + noise pushed unnec-record `10.8%→99.9%` and missed-unfamiliar `74.6%→0.0%`; `ir_vignette`: `18.6% / 59.8%`; `motion_blur 3→7→11`: `10.4%→13.6%→21.5% / 75.2%→72.7%→66.5%`).
+- Verified refusal guard: second invocation exited with **`EXIT=2`** (`REFUSING TO RUN`).
+- Fixed mistake examples saved for human review/write-up (`results/gradcam_missed_intruders.png`, `results/gradcam_unnecessary_records.png`, `results/confused_images_grid.png`).
