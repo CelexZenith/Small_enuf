@@ -1,0 +1,51 @@
+{
+  "night_stress_failsafe": {
+    "dimming_record_monotonic_up": true,
+    "dimming_miss_monotonic_down": true,
+    "blur_record_monotonic_up": true,
+    "blur_miss_monotonic_down": true,
+    "ir_vignette_fails_safe": true,
+    "pitch_dark_0.05_unnec_rec": 0.9987285441830897,
+    "pitch_dark_0.05_missed_unf": 0.0
+  },
+  "fp16_size_reduction": {
+    "note": "Evaluated on familiar val + tune ONLY (never re-run on sealed). Parameter count is unchanged (937,385 incl. 5,184 class-mean params).",
+    "params": 937385,
+    "fp32_final_pt_bytes": 3859943,
+    "fp16_final_pt_bytes": 1970372,
+    "size_reduction_pct": 48.95,
+    "fp32_model_only_bytes": {
+      "raw_bytes": 3777524,
+      "legacy_bytes": 3813983,
+      "zip_stored_bytes": 3848923,
+      "max_bytes": 3848923
+    },
+    "fp16_model_only_bytes": {
+      "raw_bytes": 1888898,
+      "legacy_bytes": 1925356,
+      "zip_stored_bytes": 1959003,
+      "max_bytes": 1959003
+    },
+    "fp32_metrics_val_tune": {
+      "val_accuracy": 0.6713286713286714,
+      "val_macro_f1": 0.6656299116639736,
+      "val_unnecessary_record_rate": 0.10044500953591863,
+      "tune_missed_unfamiliar_rate": 0.6975692481628039,
+      "tune_auroc": 0.7051020309152792
+    },
+    "fp16_metrics_val_tune": {
+      "val_accuracy": 0.6732358550540368,
+      "val_macro_f1": 0.6669073218615722,
+      "val_unnecessary_record_rate": 0.1048951048951049,
+      "tune_missed_unfamiliar_rate": 0.6964386659129451,
+      "tune_auroc": 0.7046538948486634
+    },
+    "delta_fp16_minus_fp32": {
+      "val_accuracy": 0.001907,
+      "val_macro_f1": 0.001277,
+      "val_unnecessary_record_rate": 0.00445,
+      "tune_missed_unfamiliar_rate": -0.001131,
+      "tune_auroc": -0.000448
+    }
+  }
+}

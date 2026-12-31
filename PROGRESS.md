@@ -172,3 +172,20 @@
   - Synthetic degradation sweep: strictly fail-safe (`bright_1.0→0.05` + noise pushed unnec-record `10.8%→99.9%` and missed-unfamiliar `74.6%→0.0%`; `ir_vignette`: `18.6% / 59.8%`; `motion_blur 3→7→11`: `10.4%→13.6%→21.5% / 75.2%→72.7%→66.5%`).
 - Verified refusal guard: second invocation exited with **`EXIT=2`** (`REFUSING TO RUN`).
 - Fixed mistake examples saved for human review/write-up (`results/gradcam_missed_intruders.png`, `results/gradcam_unnecessary_records.png`, `results/confused_images_grid.png`).
+
+## 2026-12-31 — Phase 6 Complete: Bonus Items 1–3
+- Item 1 (confused images): saved notes in `results/confused_images_notes.md` for all 8 images in `results/confused_images_grid.png` (3 of 8 are tightly cropped/rotated Mendeley Roboflow shots).
+- Item 2 (night stress test plot): generated `results/night_stress_test.png` from saved `results/sealed_eval.json` numbers (no model re-run on sealed). All 5 fail-safe checks returned **`true`** (dimming record monotonic up, miss monotonic down; blur record monotonic up, miss monotonic down; IR+vignette fails safe; pitch-dark 0.05+noise records 99.9% and misses 0.0%).
+- Item 3 (FP16 size reduction): wrote `scripts/bonus_phase6.py` and evaluated on familiar `val + tune` ONLY (`models/runs/C1_seed44/final_fp16.pt`):
+  - Size: **`3,859,943 B` → `1,970,372 B` (`-48.95%`)**; parameter count unchanged (`937,385`).
+  - Metric deltas (`FP16 - FP32`, val+tune): `val_acc +0.0019`, `val_macro_f1 +0.0013`, `val_unnec_rec +0.0045`, `tune_miss -0.0011`, `tune_auroc -0.0004`.
+- Item 4 (optional `night_replay.py`) and INT8 not run (only if requested).
+
+## 2026-12-31 — Phase 7 Complete: Packaging, README Generator, AI_USE Draft, Audit
+- Added `scripts/update_readme.py` and generated final `README.md` strictly from files in `results/` and `data/manifest.csv` (zero hand-typed metrics).
+- Drafted honest `AI_USE.md` documenting all 3 AI tools, decisions made, and 7 concrete AI mistakes caught & fixed (human still needs to complete the personal columns & "What I can explain without help" before submission).
+- Updated and executed `notebook.ipynb` top to bottom (14 cells, 675 KB, reads saved `results/` + displays all curves/tables/sealed summary/offline inference smoke test).
+- Verified `src.limits` on `models/final.onnx` (`937,385` params incl. `5,184` class means, `3.57 MiB`, `18,239,552` MACs; `thop` `19,267,448` / `ptflops` `19,678,257`) — **PASS**.
+- Verified `pytest -v`: **22 passed, 0 failed**.
+- Verified `models/` unchanged since `frozen` tag.
+- Open human items (`PLAN.md` Section 12): finalize `AI_USE.md`, write the two mistake explanations in own words (`README.md`), verify official task number ("Task 2" vs "Task H2"), open public GitHub repo in a private window before submitting.
