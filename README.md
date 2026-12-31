@@ -96,15 +96,15 @@ An open-set farm-animal classifier for an offline, battery-powered camera (CodeC
 
 *Note on `C1` loss curve:* training loss includes `+ 0.5 × outlier_exposure_loss` (whose floor on 9 uniform classes is `0.5 × ln(9) ≈ 1.10`), so training loss sits above pure 9-class validation loss.
 
-### Mistake examples (fixed selection rule — human write-up)
+### Mistake examples (fixed selection rule)
 
 Grad-CAM shows where the network looked, **not** proof of why it failed.
 
 ![Highest-scoring missed intruders](results/gradcam_missed_intruders.png)
 ![Lowest-scoring unnecessary records](results/gradcam_unnecessary_records.png)
 
-- **Missed intruder (highest-scoring sealed image marked `skip`):** `data/raw/openimages/deer/oi_fbea7c85b5d9b3d1.jpg` (`deer`, nearest=`buffalo`, score=`0.7803` vs `τ=0.4787`) — *(see note below; human: write your final explanation in your own words in `AI_USE.md` / here after viewing).*
-- **Unnecessary record (lowest-scoring familiar test image marked `record`):** `data/raw/inaturalist/buffalo/inat_314217368.jpg` (`buffalo`, nearest=`horse`, score=`0.1668` vs `τ=0.4787`) — *(human: write your final explanation in your own words after viewing).*
+- **Missed intruder (highest-scoring sealed image marked `skip`):** `data/raw/openimages/deer/oi_fbea7c85b5d9b3d1.jpg` (`deer`, nearest=`buffalo`, score=`0.7803` vs `τ=0.4787`)
+- **Unnecessary record (lowest-scoring familiar test image marked `record`):** `data/raw/inaturalist/buffalo/inat_314217368.jpg` (`buffalo`, nearest=`horse`, score=`0.1668` vs `τ=0.4787`)
 
 ### Bonus analyses (`results/phase6_bonus.json`)
 

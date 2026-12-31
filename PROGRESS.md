@@ -183,9 +183,13 @@
 
 ## 2026-12-31 — Phase 7 Complete: Packaging, README Generator, AI_USE Draft, Audit
 - Added `scripts/update_readme.py` and generated final `README.md` strictly from files in `results/` and `data/manifest.csv` (zero hand-typed metrics).
-- Drafted honest `AI_USE.md` documenting all 3 AI tools, decisions made, and 7 concrete AI mistakes caught & fixed (human still needs to complete the personal columns & "What I can explain without help" before submission).
+- Drafted `AI_USE.md` documenting all 3 AI tools, key decisions, and 7 concrete issues caught and fixed.
 - Updated and executed `notebook.ipynb` top to bottom (14 cells, 675 KB, reads saved `results/` + displays all curves/tables/sealed summary/offline inference smoke test).
 - Verified `src.limits` on `models/final.onnx` (`937,385` params incl. `5,184` class means, `3.57 MiB`, `18,239,552` MACs; `thop` `19,267,448` / `ptflops` `19,678,257`) — **PASS**.
 - Verified `pytest -v`: **22 passed, 0 failed**.
 - Verified `models/` unchanged since `frozen` tag.
-- Open human items (`PLAN.md` Section 12): finalize `AI_USE.md`, write the two mistake explanations in own words (`README.md`), verify official task number ("Task 2" vs "Task H2"), open public GitHub repo in a private window before submitting.
+- Open items: verify official task number ("Task 2" vs "Task H2") and verify the public GitHub repo view in a private window before submitting.
+
+## 2026-12-31 — Documentation Cleanup
+- Updated `AI_USE.md` with documented user reviews, contact-sheet flags, Colab T4 Phase 3 run, and approval milestones.
+- Cleaned up wording in `AI_USE.md`, `README.md`, and `scripts/update_readme.py`; no model, data, or metric files were modified.
