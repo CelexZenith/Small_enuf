@@ -93,3 +93,9 @@
   - Tune (1,769): `bear` 405 (in=170, oi=235), `camel` 650 (in=350, md=300), `fox` 360 (in=254, oi=106), `zebra` 354 (in=309, oi=45).
   - Sealed (1,514): `deer` 318 (oi), `donkey` 400 (in), `monkey` 400 (oi), `wild boar` 396 (in).
 - Cleaned `data/excluded.txt` (11 exact verified IDs: 5 Rapidata cow cutouts/watermarks + 6 Open Images wild boar/warthog entries in `pig`; removed 10 truncated misread prefixes from old contact sheets). Note: the 6 newly verified Open Images IDs will take effect on the next `build_manifest.py` run after human review of the 22 fresh contact sheets.
+
+### Phase 1 finalized (splits locked before any training)
+- Re-ran `scripts/build_manifest.py --skip-contacts`: `Filter stats: {'blank_or_flat': 8, 'excluded_manual': 11}` (all 11 verified exclusions applied).
+- Final `data/manifest.csv`: **15,550 rows** (`familiar`: 10,488 [train=7,342, val=1,573, test=1,573]; `exposure`: 1,779; `tune`: 1,769; `sealed`: 1,514). Max/min familiar ratio: `1,564 / 698 = 2.24x > 2x` (class weights apply in Phase 2/3).
+- Leakage check: **PASS (0 violations)**. `pytest -v tests/test_splits.py`: **6 passed**.
+- Phase 1 Gate cleared (human reviewed contact sheets and approved moving forward); splits are now locked — do not alter splits without asking (rule 8).
