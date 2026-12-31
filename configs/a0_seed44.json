@@ -1,0 +1,20 @@
+{
+  "run": "A0",
+  "parent": "none",
+  "change": "BaselineCNN, no augmentation",
+  "model": "baseline_cnn",
+  "pretrained": false,
+  "seed": 44,
+  "batch_size": 128,
+  "lr": 0.001,
+  "weight_decay": 0.01,
+  "epochs": 60,
+  "patience": 10,
+  "dropout": 0.0,
+  "standard_aug": false,
+  "night_aug": false,
+  "scheduler": "none",
+  "outlier_exposure": false,
+  "logit_norm": false,
+  "use_class_weights": "auto"
+}

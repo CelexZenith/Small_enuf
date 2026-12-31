@@ -1,0 +1,2 @@
+run,parent,change,seed,params,MiB,MACs,CPU_ms,val_accuracy,val_macro_f1,night_val_macro_f1,tune_auroc,tune_miss_rate,score_type,tau,best_epoch,epochs_ran,config_path
+A0,none,"BaselineCNN, no augmentation",42,394921,1.51,63113472,4.218,0.4882,0.4877,0.2367,0.6632,0.7942,cosine,0.74325,26,36,configs/a0_seed42.json

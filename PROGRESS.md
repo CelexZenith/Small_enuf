@@ -99,3 +99,23 @@
 - Final `data/manifest.csv`: **15,550 rows** (`familiar`: 10,488 [train=7,342, val=1,573, test=1,573]; `exposure`: 1,779; `tune`: 1,769; `sealed`: 1,514). Max/min familiar ratio: `1,564 / 698 = 2.24x > 2x` (class weights apply in Phase 2/3).
 - Leakage check: **PASS (0 violations)**. `pytest -v tests/test_splits.py`: **6 passed**.
 - Phase 1 Gate cleared (human reviewed contact sheets and approved moving forward); splits are now locked — do not alter splits without asking (rule 8).
+
+## 2026-12-31 — Phase 2: Baseline (`A0`, seed 42), Notebook, Provisional Export, README
+- Added `src/data.py` (eval 128x128 PNG cache, aug 256px JPEG cache without letterbox bars, fixed seeded `data/night_val/`, auto balanced class weights when max/min > 2.0, Windows `num_workers=0`, guards blocking `test`/`sealed`), `src/evaluate.py` (metrics, open-set comparison of 5 scores incl. `cosine` + temperature scaling + NLL/ECE + per-class tau + FPR@95TPR, curve plots, `results/runs.csv` logger), and `src/train.py` (`--overfit-test`, `--fast-dev-run`, `--resume`, CUDA AMP, cosine+warmup, pretrained 2-stage recipe, outlier exposure, logit norm, single-file ONNX export with parity check).
+- Installed and pinned `matplotlib==3.11.2`, `scikit-learn==1.10.0` (`requirements.txt`) and `nbformat==5.11.1`, `nbconvert==7.18.0`, `ipykernel==7.4.0` (`requirements-dev.txt`).
+- Added `configs/a0_seed42.json`, `configs/a0_seed43.json`, `configs/a0_seed44.json`, `scripts/prepare_samples.py`, `samples/` (4 CC0/CC-BY familiar/val images + `samples/README.md`), `notebook.ipynb` (Colab/Kaggle GPU & local CPU compatible), and Phase 2 `README.md`.
+- Verified:
+  - 64-image overfit test: **PASS** (`train_acc = 1.0000` in 54 epochs, loss `2.1969 -> 0.1866`).
+  - `--fast-dev-run`: **PASS** (2 epochs, 32/class, wrote only to `scratch/fast_dev_run`).
+  - **Run A0 (seed 42)** on CPU (34m16s incl. caching; early-stopped at ep 36/60, best ep **26**; class weights applied: `cow/pig` ratio **2.24x > 2.0**):
+    - Clean val: acc **0.4882**, macro F1 **0.4877** (train F1 reached 0.9178 — strong overfitting).
+    - Fixed night-val: acc **0.2702**, macro F1 **0.2367**.
+    - Open-set (val vs tune, 10% budget): best score **`cosine`**, AUROC **0.6632**, miss@10% **0.7942** (`tau = 0.74325`); temp scaling `T = 1.940`, NLL `1.6492 -> 1.4543`, ECE `0.1426 -> 0.0326`.
+    - Limits: 394,921 network params (+ 2,304 frozen `cosine` class-mean params = **397,225 total**), 1.51 MiB FP32 state_dict, 63,113,472 MACs, 4.218 ms 1-thread CPU mean (`i7-13620H`).
+  - Provisional export: `models/final.pt` (1,592,854 B / 1.52 MiB), `models/final.onnx` (1,582,812 B / 1.51 MiB), `models/decision.json` (`provisional: true`), ONNX–PyTorch max diff **`2.86e-06`**.
+  - `notebook.ipynb` executed top to bottom with outputs saved (178 KB).
+  - `inference.py samples/*.jpg` succeeded offline using `cosine` + ONNX Runtime (`cow`->horse/skip, `dog`->unfamiliar/record, `chicken`->chicken/skip, `pig`->sheep/skip).
+  - `pytest -v`: **22 passed, 0 failed** (6 legacy ONNX exporter deprecation warnings).
+- Open issues / next steps:
+  - Phase 3 (`A1`–`C1`) plus A0 seeds 43 & 44 (for the 3-seed noise floor) — recommend running on free Colab/Kaggle GPU for ~1–2 min/run instead of ~30 min/run on CPU.
+  - Note: `results/runs.csv` logs `params=394921` (network only) while `models/decision.json` records `extra_params=2304` for `cosine` prototypes; keep both transparent in Phase 4/7 reporting.
