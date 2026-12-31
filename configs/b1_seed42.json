@@ -1,0 +1,22 @@
+{
+  "run": "B1",
+  "parent": "A4",
+  "change": "architecture -> slim MobileNetV3-Small, random init",
+  "model": "mobilenet_v3_small_slim",
+  "pretrained": false,
+  "seed": 42,
+  "batch_size": 128,
+  "lr": 0.001,
+  "weight_decay": 0.01,
+  "epochs": 60,
+  "patience": 10,
+  "dropout": 0.2,
+  "standard_aug": true,
+  "night_aug": true,
+  "night_prob": 0.4,
+  "scheduler": "cosine",
+  "warmup_epochs": 3,
+  "outlier_exposure": false,
+  "logit_norm": false,
+  "use_class_weights": "auto"
+}

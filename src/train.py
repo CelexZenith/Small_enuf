@@ -398,6 +398,10 @@ def train_from_config(cfg: Dict[str, Any], args: argparse.Namespace) -> int:
         t_ep = time.perf_counter()
         in_head_only = pretrained and epoch <= head_only_epochs and hasattr(model, "features")
 
+        if pretrained and epoch == head_only_epochs + 1 and hasattr(model, "features"):
+            # Don't let head-only warm-up epochs consume full fine-tuning early-stop patience.
+            bad_epochs = 0
+
         if in_head_only:
             model.features.eval()
             model.classifier.train()
@@ -414,14 +418,20 @@ def train_from_config(cfg: Dict[str, Any], args: argparse.Namespace) -> int:
         tr_labels: List[np.ndarray] = []
 
         for x, y, _ in train_loader:
-            if scheduler_name == "cosine" and not in_head_only:
+            if in_head_only:
+                optimizer.param_groups[0]["lr"] = 0.0
+                optimizer.param_groups[1]["lr"] = lr
+            elif scheduler_name == "cosine":
                 if pretrained and hasattr(model, "features"):
-                    optimizer.param_groups[0]["lr"] = _cosine_lr(global_step, total_steps, warmup_steps, backbone_lr)
-                    optimizer.param_groups[1]["lr"] = _cosine_lr(global_step, total_steps, warmup_steps, lr)
+                    ft_step = max(0, global_step - head_only_epochs * steps_per_epoch)
+                    ft_total = max(1, (epochs - head_only_epochs) * steps_per_epoch)
+                    optimizer.param_groups[0]["lr"] = _cosine_lr(ft_step, ft_total, warmup_steps, backbone_lr)
+                    optimizer.param_groups[1]["lr"] = _cosine_lr(ft_step, ft_total, warmup_steps, lr)
                 else:
                     optimizer.param_groups[0]["lr"] = _cosine_lr(global_step, total_steps, warmup_steps, lr)
-            elif in_head_only:
-                optimizer.param_groups[0]["lr"] = 0.0
+            elif pretrained and hasattr(model, "features"):
+                # Explicitly restore backbone_lr after head-only epochs!
+                optimizer.param_groups[0]["lr"] = backbone_lr
                 optimizer.param_groups[1]["lr"] = lr
 
             x = x.to(device, non_blocking=True)

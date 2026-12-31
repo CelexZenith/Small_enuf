@@ -146,10 +146,12 @@ def build_train_transform(
         ops.append(transforms.Lambda(lambda im: letterbox_rgb(im, size=size)))
 
     if night_aug:
+        import torch  # Already inside lazy torchvision block; keeps multi-worker DataLoader RNG independent.
 
         def _maybe_night(im: Image.Image) -> Image.Image:
-            if rng.random() < night_prob:
-                return apply_night_transform_pil(im, rng=rng)
+            if float(torch.rand(1).item()) < night_prob:
+                sample_seed = int(torch.randint(0, 2**31 - 1, (1,)).item())
+                return apply_night_transform_pil(im, rng=np.random.default_rng(sample_seed))
             return im
 
         ops.append(transforms.Lambda(_maybe_night))

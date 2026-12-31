@@ -119,3 +119,13 @@
 - Open issues / next steps:
   - Phase 3 (`A1`–`C1`) plus A0 seeds 43 & 44 (for the 3-seed noise floor) — recommend running on free Colab/Kaggle GPU for ~1–2 min/run instead of ~30 min/run on CPU.
   - Note: `results/runs.csv` logs `params=394921` (network only) while `models/decision.json` records `extra_params=2304` for `cosine` prototypes; keep both transparent in Phase 4/7 reporting.
+
+## 2026-12-31 — Phase 3 Prep: CPU → Google Colab GPU Transition
+- **Local CPU timing recorded:** `A0` (`seed=42`) took **34m 16s wall-clock** (`1,863.0s` training loop, **~48.5 s/epoch**, early-stopped at ep 36/60) on `13th Gen Intel(R) Core(TM) i7-13620H` (no NVIDIA GPU locally). At ~25–35 min/run, running `A0` seeds 43–44 + `A1`–`C1` + final 3 seeds locally would take ~5–6 hours; shifted Phase 3 training to **Google Colab GPU** (`phase3_colab.ipynb`).
+- Fixed 3 subtle bugs discovered before launching Phase 3:
+  1. `src/train.py`: `backbone_lr` stayed stuck at `0.0` after head-only warm-up epochs when `scheduler="none"`.
+  2. `src/train.py`: reset early-stopping `bad_epochs = 0` when transitioning from head-only to full fine-tuning (`epoch == head_only_epochs + 1`).
+  3. `src/preprocess.py`: switched `_maybe_night` to `torch.rand`/`torch.randint` so multi-worker Linux DataLoaders on Colab generate independent night augmentations per worker while remaining seed-deterministic.
+- Added `scripts/fetch_from_manifest.py` (reconstructs exact locked rows from `data/manifest.csv` directly on Colab datacenter internet; skips `test` and `sealed` by default so splits never drift and sealed discipline holds).
+- Added Phase 3 configs `configs/a1_seed42.json`–`configs/c1_seed42.json` and turnkey `phase3_colab.ipynb` (keeps Colab's preinstalled CUDA PyTorch, logs GPU info to `results/colab_env.json`, runs `A0` seeds 43–44 noise floor + `A1`–`C1` with Section 6.2 keep/reject rules + winning 3-seed check, zips tiny outputs into `phase3_colab_outputs.zip`).
+- Updated `README.md` documenting local CPU timing and the shift to Google Colab GPU.

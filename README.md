@@ -18,6 +18,8 @@ An open-set farm-animal classifier for an offline battery-powered camera (CodeCh
 
 ![A0 training and validation curves](results/a0_seed42_curves.png)
 
+*Compute shift (CPU → Cloud GPU):* Local CPU training for `A0` (`seed=42`, 36 epochs with early stopping) took **34m 16s wall-clock** (`1,863.0s` training loop, **~48.5 s/epoch**) on `13th Gen Intel(R) Core(TM) i7-13620H` (no local NVIDIA GPU). To run the full `A0` 3-seed noise floor plus the `A1`–`C1` ladder cleanly, Phase 3 training shifted to **Google Colab GPU** via `phase3_colab.ipynb` + `scripts/fetch_from_manifest.py` (which fetches the exact locked `data/manifest.csv` rows directly inside Colab without changing splits or uploading datasets).
+
 *Why Phase 3 matters:* `A0` overfits heavily without normalisation or augmentation (train F1 reached ~0.92 while clean val macro F1 peaked at 0.4877 at epoch 26), and night-val macro F1 dropped to 0.2367.
 
 ## How the Decision Works

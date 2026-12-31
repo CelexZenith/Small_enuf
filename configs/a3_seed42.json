@@ -1,0 +1,21 @@
+{
+  "run": "A3",
+  "parent": "A2",
+  "change": "night augmentation (p=0.4: grey p=0.6, gamma 1.0-2.2, bright 0.25-1.0, noise<=0.05)",
+  "model": "baseline_cnn_bn",
+  "pretrained": false,
+  "seed": 42,
+  "batch_size": 128,
+  "lr": 0.001,
+  "weight_decay": 0.01,
+  "epochs": 60,
+  "patience": 10,
+  "dropout": 0.0,
+  "standard_aug": true,
+  "night_aug": true,
+  "night_prob": 0.4,
+  "scheduler": "none",
+  "outlier_exposure": false,
+  "logit_norm": false,
+  "use_class_weights": "auto"
+}

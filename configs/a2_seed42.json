@@ -1,0 +1,20 @@
+{
+  "run": "A2",
+  "parent": "A1",
+  "change": "standard augmentation (RandomResizedCrop 0.5-1.0, HFlip, ColorJitter)",
+  "model": "baseline_cnn_bn",
+  "pretrained": false,
+  "seed": 42,
+  "batch_size": 128,
+  "lr": 0.001,
+  "weight_decay": 0.01,
+  "epochs": 60,
+  "patience": 10,
+  "dropout": 0.0,
+  "standard_aug": true,
+  "night_aug": false,
+  "scheduler": "none",
+  "outlier_exposure": false,
+  "logit_norm": false,
+  "use_class_weights": "auto"
+}
