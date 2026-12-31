@@ -176,6 +176,8 @@ pip install -r requirements-dev.txt
 
 ## Offline Inference
 
+For a standalone quick-start guide (3-package install, example JSON output, Python snippet, and testing your own photos), see **[USAGE.md](USAGE.md)**.
+
 `inference.py` requires **ONNX Runtime, NumPy, and Pillow only** (never imports PyTorch):
 
 ```bash

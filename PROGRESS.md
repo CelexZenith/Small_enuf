@@ -193,3 +193,4 @@
 ## 2026-12-31 — Documentation Cleanup
 - Updated `AI_USE.md` with documented user reviews, contact-sheet flags, Colab T4 Phase 3 run, and approval milestones.
 - Cleaned up wording in `AI_USE.md`, `README.md`, and `scripts/update_readme.py`; no model, data, or metric files were modified.
+- Added standalone `USAGE.md` (3-package offline quick start, verbatim sample JSON output, field guide, Python `predict_image()` example, and optional test/limits/dry-run commands) and linked it from `README.md` and `scripts/update_readme.py`.
