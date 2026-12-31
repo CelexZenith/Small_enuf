@@ -23,6 +23,7 @@ from pathlib import Path
 from typing import Dict, List, Set, Tuple
 
 from PIL import Image, ImageDraw, ImageOps
+import numpy as np
 
 REPO_ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(REPO_ROOT))
@@ -71,6 +72,18 @@ def load_excluded(path: Path) -> Set[str]:
     return items
 
 
+def is_blank_or_flat(rgb_im: Image.Image) -> bool:
+    """Reject near-blank, solid-color, or featureless sky/ground frames uniformly across pools."""
+    small = np.asarray(rgb_im.resize((128, 128), Image.Resampling.BILINEAR), dtype=np.float32)
+    gray = 0.299 * small[:, :, 0] + 0.587 * small[:, :, 1] + 0.114 * small[:, :, 2]
+    gray_std = float(gray.std())
+    center_std = float(gray[32:96, 32:96].std())
+    gx = float(np.abs(np.diff(gray, axis=1)).mean())
+    gy = float(np.abs(np.diff(gray, axis=0)).mean())
+    edge_mean = 0.5 * (gx + gy)
+    return gray_std < 10.0 or center_std < 6.0 or (edge_mean < 1.8 and center_std < 15.0)
+
+
 def load_raw_records(excluded: Set[str]) -> Tuple[List[dict], Dict[str, int]]:
     stats = Counter()
     records: List[dict] = []
@@ -103,7 +116,11 @@ def load_raw_records(excluded: Set[str]) -> Tuple[List[dict], Dict[str, int]]:
                         if min(w, h) < MIN_SHORT_SIDE:
                             stats["too_small"] += 1
                             continue
-                        ph = compute_phash_int(im.convert("RGB"))
+                        rgb = im.convert("RGB")
+                        if is_blank_or_flat(rgb):
+                            stats["blank_or_flat"] += 1
+                            continue
+                        ph = compute_phash_int(rgb)
                 except Exception:
                     stats["unreadable"] += 1
                     continue
@@ -198,6 +215,7 @@ def make_contact_sheets(records: List[dict], out_dir: Path, per_class: int = 100
             f"{pool} / {label} (showing {len(sample)} of {len(items)}) — list bad IDs in data/excluded.txt",
             fill=(240, 240, 240),
         )
+        index_lines = [f"# {pool} / {label} (showing {len(sample)} of {len(items)})"]
         for idx, rec in enumerate(sample):
             r_i, c_i = divmod(idx, cols)
             x0 = c_i * thumb_w
@@ -211,15 +229,21 @@ def make_contact_sheets(records: List[dict], out_dir: Path, per_class: int = 100
                     sheet.paste(im, (paste_x, paste_y))
             except Exception:
                 draw.rectangle([x0 + 2, y0 + 2, x0 + thumb_w - 2, y0 + thumb_h - 2], outline=(255, 0, 0))
+            # Index badge (00..99) for exact untruncated lookup in *_index.txt
+            draw.rectangle([x0 + 2, y0 + 2, x0 + 24, y0 + 16], fill=(0, 0, 0))
+            draw.text((x0 + 5, y0 + 3), f"{idx:02d}", fill=(255, 220, 80))
             short_src = {"rapidata": "rp", "mendeley": "md", "openimages": "oi", "inaturalist": "in"}.get(
                 rec["source"], rec["source"][:2]
             )
-            tag = f"{short_src}:{rec['source_id']}"[:20]
+            tag = f"{idx:02d} {short_src}:{rec['source_id']}"[:22]
             draw.text((x0 + 4, y0 + thumb_h + 3), tag, fill=(210, 210, 210))
+            index_lines.append(f"{idx:02d}\t{rec['source']}:{rec['source_id']}\t{rec['path']}")
 
         safe_label = label.replace(" ", "_")
         out_file = out_dir / f"{pool}_{safe_label}.jpg"
         sheet.save(out_file, format="JPEG", quality=88)
+        idx_file = out_dir / f"{pool}_{safe_label}_index.txt"
+        idx_file.write_text("\n".join(index_lines) + "\n", encoding="utf-8")
 
     print(f"\n[done] Contact sheets written to {out_dir.relative_to(REPO_ROOT).as_posix()} ({len(by_group)} files)")
 

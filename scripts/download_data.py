@@ -117,19 +117,26 @@ OI_TARGETS: Dict[str, int] = {
 }
 
 # Verified live iNaturalist taxon IDs (from /v1/taxa probe).
+# All queries enforce Evidence of Presence = Organism (term_id=22, term_value_id=24)
+# and reject Dead (17=19) or Feather/Scat/Track/Bone/Molt/Egg/Hair (22 in {23,25,26,27,28,30,31}).
 INAT_SPECS: Dict[str, dict] = {
-    # Familiar
-    "buffalo": {"taxon_id": 81925, "target": 450, "extra": {}},          # Bubalus bubalis
-    "pig": {"taxon_id": 324492, "target": 400, "extra": {}},             # Sus scrofa domesticus
-    "goat": {"taxon_id": 123070, "target": 300, "extra": {}},            # Capra hircus
-    "cow": {"taxon_id": 74113, "target": 300, "extra": {}},              # Bos taurus
-    "sheep": {"taxon_id": 121578, "target": 300, "extra": {}},           # Ovis aries
-    "horse": {"taxon_id": 209233, "target": 300, "extra": {}},           # Equus caballus
-    "dog": {"taxon_id": 47144, "target": 250, "extra": {}},              # Canis familiaris
-    "cat": {"taxon_id": 118552, "target": 250, "extra": {}},             # Felis catus
-    "chicken": {"taxon_id": 505478, "target": 250, "extra": {}},         # Gallus gallus domesticus
-    # Tune
-    "camel": {"taxon_id": 42232, "target": 350, "extra": {}},            # Camelus
+    # Familiar (refreshed + pig bumped to reduce class imbalance)
+    "buffalo": {"taxon_id": 81925, "target": 400, "extra": {}},          # Bubalus bubalis (411 Organism)
+    "pig": {"taxon_id": 324492, "target": 580, "extra": {}},             # Sus scrofa domesticus (634 Organism)
+    "goat": {"taxon_id": 123070, "target": 350, "extra": {}},            # Capra hircus
+    "cow": {"taxon_id": 74113, "target": 350, "extra": {}},              # Bos taurus
+    "sheep": {"taxon_id": 121578, "target": 350, "extra": {}},           # Ovis aries
+    "horse": {"taxon_id": 209233, "target": 350, "extra": {}},           # Equus caballus
+    "dog": {"taxon_id": 47144, "target": 300, "extra": {}},              # Canis familiaris
+    "cat": {"taxon_id": 118552, "target": 300, "extra": {}},             # Felis catus
+    "chicken": {"taxon_id": 505478, "target": 350, "extra": {}},         # Gallus gallus domesticus
+    # Exposure (top-up rabbit for 2nd source)
+    "rabbit": {"taxon_id": 43151, "target": 160, "extra": {}},           # Oryctolagus cuniculus
+    # Tune (top-up fox, zebra, bear so all tune classes reach ~350-650 across 2 sources)
+    "camel": {"taxon_id": 42232, "target": 350, "extra": {}},            # Camelus (554 Organism)
+    "fox": {"taxon_id": 42069, "target": 260, "extra": {}},              # Vulpes vulpes
+    "zebra": {"taxon_id": 43335, "target": 310, "extra": {}},            # Equus quagga
+    "bear": {"taxon_id": 41637, "target": 170, "extra": {}},             # Ursus
     # Sealed
     "donkey": {"taxon_id": 148030, "target": 400, "extra": {}},          # Equus asinus
     "wild boar": {
@@ -139,6 +146,7 @@ INAT_SPECS: Dict[str, dict] = {
     },  # Sus scrofa excl. domesticus
 }
 ALLOWED_INAT_LICENCES = {"cc0", "cc-by", "cc-by-nc"}
+INAT_BAD_EVIDENCE_VALUES = {23, 25, 26, 27, 28, 30, 31}  # Feather, Scat, Track, Bone, Molt, Egg, Hair
 
 
 # ---------------------------------------------------------------------------
@@ -694,9 +702,29 @@ def download_openimages(seed: int = 42, include_train: bool = False) -> None:
 # 4. iNaturalist API (CC0, CC BY, CC BY-NC; 1 photo per observation)
 # ---------------------------------------------------------------------------
 
-def download_inat(seed: int = 42) -> None:
-    print("\n=== Downloading iNaturalist API photos ===")
-    meta_path = RAW_ROOT / "inaturalist" / "_meta.jsonl"
+def _inat_is_living_organism(obs: dict) -> bool:
+    """Ensure observation is annotated Organism (22=24) and NOT Dead (17=19) or non-organism sign."""
+    has_organism = False
+    for ann in obs.get("annotations") or []:
+        tid = ann.get("controlled_attribute_id")
+        vid = ann.get("controlled_value_id")
+        if tid == 17 and vid == 19:  # Dead
+            return False
+        if tid == 22:
+            if vid in INAT_BAD_EVIDENCE_VALUES:
+                return False
+            if vid == 24:
+                has_organism = True
+    return has_organism
+
+
+def download_inat(seed: int = 42, refresh: bool = False) -> None:
+    print("\n=== Downloading iNaturalist API photos (Organism only, rejecting Dead/Bone/Scat/Track) ===")
+    inat_root = RAW_ROOT / "inaturalist"
+    if refresh and inat_root.exists():
+        print("  [refresh] Clearing previous data/raw/inaturalist/ so no old bone/scat/dead photos remain...")
+        shutil.rmtree(inat_root)
+    meta_path = inat_root / "_meta.jsonl"
     existing_rows = load_meta_jsonl(meta_path)
     existing_ids = {r["source_id"] for r in existing_rows}
     saved_counts: Dict[str, int] = defaultdict(int)
@@ -715,14 +743,17 @@ def download_inat(seed: int = 42) -> None:
 
         print(f"  [query] inaturalist/{cls} (taxon {spec['taxon_id']}, need {need}) ...")
         obs_items: List[dict] = []
+        rejected_dead_or_sign = 0
         # Deterministic pagination with order_by=id so reruns match cleanly.
         page = 1
-        max_pages = 8
-        while len(obs_items) < need + 120 and page <= max_pages:
+        max_pages = 10
+        while len(obs_items) < need + 160 and page <= max_pages:
             params = {
                 "taxon_id": spec["taxon_id"],
                 "photos": "true",
                 "photo_license": "cc0,cc-by,cc-by-nc",
+                "term_id": 22,
+                "term_value_id": 24,  # Evidence of Presence = Organism
                 "per_page": 200,
                 "page": page,
                 "order": "desc",
@@ -739,6 +770,9 @@ def download_inat(seed: int = 42) -> None:
             if not results:
                 break
             for obs in results:
+                if not _inat_is_living_organism(obs):
+                    rejected_dead_or_sign += 1
+                    continue
                 oid = str(obs["id"])
                 if f"obs_{oid}" in existing_ids:
                     continue
@@ -763,6 +797,8 @@ def download_inat(seed: int = 42) -> None:
                     }
                 )
             page += 1
+        if rejected_dead_or_sign:
+            print(f"    rejected {rejected_dead_or_sign} Dead/non-organism observations")
 
         # Shuffle with fixed seed so we don't bias toward one day's uploads.
         rng = random.Random(f"{seed}:{cls}")
@@ -821,6 +857,7 @@ def main(argv: list[str] | None = None) -> int:
         choices=["rapidata", "mendeley", "openimages", "inaturalist"],
     )
     parser.add_argument("--oi-include-train", action="store_true", help="Download OI train CSVs if val+test is short.")
+    parser.add_argument("--refresh-inat", action="store_true", help="Clear and re-download iNaturalist with Organism filter.")
     parser.add_argument("--seed", type=int, default=42)
     args = parser.parse_args(argv)
 
@@ -831,7 +868,7 @@ def main(argv: list[str] | None = None) -> int:
     if "openimages" in args.sources:
         download_openimages(seed=args.seed, include_train=args.oi_include_train)
     if "inaturalist" in args.sources:
-        download_inat(seed=args.seed)
+        download_inat(seed=args.seed, refresh=args.refresh_inat)
     return 0
 
 

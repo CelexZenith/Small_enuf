@@ -1,0 +1,20 @@
+# Confirmed bad labels / non-animals / cutouts / watermarks from human & non-sealed contact-sheet audit.
+# Format: <source>:<source_id> or relative POSIX path. Lines starting with # are ignored.
+# Re-run `python scripts/build_manifest.py` after editing this file.
+# Note: Use data/contact_sheets/*_index.txt for exact untruncated IDs (indices 00-99).
+
+# Rapidata Cow -> white-background stock cutouts / watermarked stock (verified matched)
+rapidata:row_6957
+rapidata:row_6036
+rapidata:row_6706
+rapidata:row_6664
+rapidata:row_6635
+
+# Open Images Pig -> wild boars / warthogs (especially important since wild boar is sealed)
+# Verified exact IDs from _meta.jsonl and familiar_pig_index.txt:
+openimages:test_c9570e3c658d45a4
+openimages:validation_78aba412a97c902a
+openimages:test_e5f6a77ce93042cb
+openimages:validation_21ac6431b008ed2a
+openimages:test_6fc5d24cfd1f3a0d
+openimages:test_04b0a32bc3ab93ed

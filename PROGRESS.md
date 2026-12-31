@@ -79,3 +79,17 @@
   - **Open Images `Cattle` / `Goat`:** includes American bison (`oi:test_8d373d636e47`, `oi:test_11286c4b5309`, `oi:test_5fa8cb0d0289`), historical B&W photos (`oi:test_046e7288c50e`), and an oryx/antelope in `goat` (`oi:test_f9fa896c4d2b`).
   - **Rapidata/Animals-10:** contains white-background stock cutouts (`rp:row_6036`, `rp:row_6706`, `rp:row_6664`, `rp:row_6635`) and watermarked stock photos (`rp:row_6957`).
   - Note: contact-sheet caption tags are truncated to 20 chars for long Mendeley filenames; consider adding a grid-index sidecar before/during human cleanup.
+
+## 2026-12-31 — Phase 1 (Step 3): iNaturalist Organism Refresh, Low-Data Top-Ups & Blank Filter
+- Root-caused user findings:
+  - Bones/skulls/scat/roadkill in `wild boar`, `pig`, `goat`, `camel` came from iNaturalist observations lacking `Evidence of Presence = Organism` (`term_id=22, term_value_id=24`) / `Alive or Dead = Alive` (`term_id=17, term_value_id=18`).
+  - Blank/flat frames caught via grayscale stats (`gray_std < 10.0` or `center_std < 6.0` or `edge_mean < 1.8 and center_std < 15.0`).
+  - Open Images `Pig` (`/m/068zj`) mixes wild boars/warthogs/occasional mislabels with domestic pigs.
+- Updated `scripts/download_data.py` to enforce iNaturalist `Organism` (`22=24`) server-side and reject `Dead` (`17=19`) or `Feather/Scat/Track/Bone/Molt/Egg/Hair` client-side. Cleared and re-downloaded all iNaturalist classes (incl. low-data top-ups `pig` 546, `fox` 254 kept, `zebra` 309 kept, `bear` 170, `rabbit` 159 kept). **687 Dead/non-organism observations rejected** (incl. 166 in `wild boar`, 88 in `pig`, 78 in `fox`, 57 in `dog`).
+- Updated `scripts/build_manifest.py` with uniform blank/flat image filter and `00–99` contact-sheet badges + `*_index.txt` untruncated ID sidecars.
+- Rebuilt `data/manifest.csv` (**15,556 rows**, **0 leakage violations**, 8 `blank_or_flat` dropped, 5 `excluded_manual` dropped) and `results/data_counts.csv`; `pytest -v tests/test_splits.py` **6 passed**:
+  - Familiar (10,494): `buffalo` 998 (in=398, md=600), `cat` 1,241, `chicken` 1,136, `cow` 1,564, `dog` 1,247, `goat` 1,049, `horse` 1,286, `pig` 704 (in=546, oi=158), `sheep` 1,269. (Max/min ratio = 2.22x > 2x -> class weights apply in Phase 2/3.)
+  - Exposure (1,779): `butterfly` 345, `elephant` 339, `rabbit` 399 (in=159, oi=240), `spider` 348, `squirrel` 348.
+  - Tune (1,769): `bear` 405 (in=170, oi=235), `camel` 650 (in=350, md=300), `fox` 360 (in=254, oi=106), `zebra` 354 (in=309, oi=45).
+  - Sealed (1,514): `deer` 318 (oi), `donkey` 400 (in), `monkey` 400 (oi), `wild boar` 396 (in).
+- Cleaned `data/excluded.txt` (11 exact verified IDs: 5 Rapidata cow cutouts/watermarks + 6 Open Images wild boar/warthog entries in `pig`; removed 10 truncated misread prefixes from old contact sheets). Note: the 6 newly verified Open Images IDs will take effect on the next `build_manifest.py` run after human review of the 22 fresh contact sheets.
