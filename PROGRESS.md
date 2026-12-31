@@ -129,3 +129,33 @@
 - Added `scripts/fetch_from_manifest.py` (reconstructs exact locked rows from `data/manifest.csv` directly on Colab datacenter internet; skips `test` and `sealed` by default so splits never drift and sealed discipline holds).
 - Added Phase 3 configs `configs/a1_seed42.json`–`configs/c1_seed42.json` and turnkey `phase3_colab.ipynb` (keeps Colab's preinstalled CUDA PyTorch, logs GPU info to `results/colab_env.json`, runs `A0` seeds 43–44 noise floor + `A1`–`C1` with Section 6.2 keep/reject rules + winning 3-seed check, zips tiny outputs into `phase3_colab_outputs.zip`).
 - Updated `README.md` documenting local CPU timing and the shift to Google Colab GPU.
+
+## 2026-12-31 — Phase 3 Complete (Google Colab Tesla T4 GPU)
+- Unpacked `phase3_colab_outputs.zip` (83 files) from Google Colab (**Tesla T4**, `torch 2.14.1+cu130`). Verified zero unexpected zip paths; all 13 runs logged in `results/runs.csv` (local CPU `A0` seed 42 + 12 Colab T4 runs).
+- **`A0` 3-seed noise floor:** `val_macro_f1` = `[0.4877, 0.4922, 0.4932]` → mean **0.4910**, std **0.0029**, **`2×std = 0.0059`**.
+- **Ladder outcomes (`results/phase3_decisions.json`, seed 42):**
+  - `A1` (parent `A0`, +BatchNorm): `val_f1` **0.4373** (`-0.0504`), `night_f1` 0.1837 → **REJECT** (overfit faster).
+  - `A2` (parent `A0`, +standard aug): `val_f1` **0.4858** (`-0.0019` vs noise floor `0.0059`), `night_f1` 0.2800 → **NO CLEAR EFFECT / REJECT**.
+  - `A3` (parent `A0`, +night aug p=0.4): `val_f1` **0.4912** (`+0.0035`), `night_f1` **0.3461** (`+0.1094`), `tune_miss` 0.7824 → **KEEP**.
+  - `A4` (parent `A3`, +cosine LR w/ 3-ep warmup): `val_f1` **0.5075** (`+0.0163`), `night_f1` **0.3557**, `tune_miss` **0.7281** → **KEEP**.
+  - `A5` (parent `A4`, `EdgeNet` scratch): `val_f1` **0.3813** (`-0.1262`) → **REJECT**.
+  - `B1` (parent `A4`, `MobileNetV3-Small` slim scratch): `val_f1` **0.3530** (`-0.1545`) → **REJECT**.
+  - `B2` (parent `B1`, ImageNet weights + 2-stage fine-tune): `val_f1` **0.6808** (`+0.3278`), `night_f1` **0.5815**, `tune_AUROC` **0.7210**, `tune_miss` **0.7145** → **KEEP**. *(Changes both init weights and fine-tuning recipe.)*
+  - `C1` (parent `B2`, outlier exposure weight=0.5): `val_f1` **0.6678** (`-0.0130`, within `-0.02`), `night_f1` **0.5713**, `tune_AUROC` **0.7056**, `tune_miss` **0.6970** (`cosine`) → **KEEP**.
+- **`C1` 3-seed summary (`seeds 42, 43, 44`):** `val_macro_f1` = `[0.6678, 0.6633, 0.6709]` (mean **0.6673 ± 0.0038**); `night_val_macro_f1` = `[0.5713, 0.5689, 0.5756]` (mean **0.5719 ± 0.0034**); `cosine miss@10%` = `[0.6970, 0.7140, 0.7049]` (mean **0.7053 ± 0.0085**). On `seed=43`, `msp` edged `cosine` AUROC (`0.7111` vs `0.7065`) but gave worse `miss@10%` (`0.7914`).
+- **Pre-fixed Section 7 selection:** among eligible `seed=42` runs within 2 pts of `B2` (`0.6808`), `C1` had lowest `tune_miss@10%` (`0.6970` vs `0.7145`). Among the 3 `C1` seeds, **`C1_seed44`** has highest clean `val_macro_f1` (`0.6709`). Note transparently: `B2` (1 seed) scored higher on clean F1, night F1, and AUROC, while `C1` scored lower on `miss@10%`.
+
+## 2026-12-31 — Phase 4 (Candidate Prepared — Awaiting Approval Before `frozen` Tag)
+- Added `scripts/freeze_phase4.py`; ran score comparison (`A0`, `A4`, `B2`, `C1` seeds 42–44), budget trade-off curve (`1%, 5%, 10%, 20%`), export, parity, limits, and local 1-thread CPU latency benchmarks (never touched `test` or `sealed`).
+- Selected **`C1_seed44`** by pre-fixed `PLAN.md` Section 7 rule (`C1` won eligible `seed=42` runs within 2 pts of `B2` on `tune_miss@10%`: 0.6970 vs 0.7145; `C1_seed44` had highest clean `val_macro_f1` = 0.6709 among `C1` seeds 42–44).
+- Score type: **`cosine`** (local CPU FP32 recomputed: `AUROC=0.7051`, global `tau=0.47868`, `miss@10%=0.6976`; per-class `tau` gave `0.7558` -> NOT kept).
+- Exported non-provisional candidate: `models/final.pt` (**3,859,943 B / 3.68 MiB**), `models/final.onnx` (**3,738,467 B / 3.57 MiB**), `models/decision.json` (`provisional: false`).
+- Parity: logits max diff **`1.55e-06`**, features max diff **`5.01e-06`** (< 1e-4).
+- Limits (incl. 5,184 frozen cosine class-mean params): **937,385 params**, **18,239,552 MACs** (`thop` 19,267,448 / `ptflops` 19,678,257) — **PASS**.
+- Local 1-thread CPU latency (`13th Gen Intel(R) Core(TM) i7-13620H`, 20 warmup, 200 timed):
+  - preprocess only: **3.604 ms** mean (med 3.460, p95 4.537)
+  - PyTorch forward: **4.248 ms** mean (med 3.947, p95 5.744)
+  - ONNX forward: **0.977 ms** mean (med 0.891, p95 1.296)
+  - End-to-end (ONNX): **4.557 ms** mean (med 4.456, p95 5.420)
+- `pytest -v`: **22 passed, 0 failed**.
+- Waiting for human approval before committing and tagging `frozen` (then Phase 5 `final_eval.py`).

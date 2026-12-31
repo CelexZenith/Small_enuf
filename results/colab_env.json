@@ -1,0 +1,7 @@
+{
+  "platform": "colab",
+  "gpu_name": "Tesla T4",
+  "torch_version": "2.14.1+cu130",
+  "cuda_available": true,
+  "local_a0_cpu_note": "A0 seed42 took 34m16s (1863.0s training, ~48.5s/ep) on i7-13620H CPU before shifting to cloud GPU."
+}

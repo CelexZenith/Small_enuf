@@ -2,7 +2,7 @@
   "run": "A4",
   "parent": "A3",
   "change": "cosine LR schedule with 3-epoch warm-up",
-  "model": "baseline_cnn_bn",
+  "model": "baseline_cnn",
   "pretrained": false,
   "seed": 42,
   "batch_size": 128,
@@ -11,12 +11,12 @@
   "epochs": 60,
   "patience": 10,
   "dropout": 0.0,
-  "standard_aug": true,
+  "standard_aug": false,
   "night_aug": true,
-  "night_prob": 0.4,
   "scheduler": "cosine",
-  "warmup_epochs": 3,
   "outlier_exposure": false,
   "logit_norm": false,
-  "use_class_weights": "auto"
+  "use_class_weights": "auto",
+  "night_prob": 0.4,
+  "warmup_epochs": 3
 }

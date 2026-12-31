@@ -1,0 +1,16 @@
+{
+  "noise_floor_2std": 0.00585946527708232,
+  "a0_mean": 0.4910333333333334,
+  "a0_std": 0.00292973263854116,
+  "decisions": {
+    "A1": false,
+    "A2": false,
+    "A3": true,
+    "A4": true,
+    "A5": false,
+    "B1": false,
+    "B2": true,
+    "C1": true
+  },
+  "best_branch_before_c1": "B2"
+}

@@ -1,7 +1,7 @@
 {
   "run": "A5",
   "parent": "A4",
-  "change": "architecture -> EdgeNet (depthwise-separable inverted residual + SE)",
+  "change": "architecture -> EdgeNet (depthwise-separable + residual + SE)",
   "model": "edgenet",
   "pretrained": false,
   "seed": 42,
@@ -11,12 +11,12 @@
   "epochs": 60,
   "patience": 10,
   "dropout": 0.2,
-  "standard_aug": true,
+  "standard_aug": false,
   "night_aug": true,
-  "night_prob": 0.4,
   "scheduler": "cosine",
-  "warmup_epochs": 3,
   "outlier_exposure": false,
   "logit_norm": false,
-  "use_class_weights": "auto"
+  "use_class_weights": "auto",
+  "night_prob": 0.4,
+  "warmup_epochs": 3
 }

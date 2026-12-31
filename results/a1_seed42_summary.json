@@ -1,0 +1,303 @@
+{
+  "run": "A1",
+  "parent": "A0",
+  "change": "add BatchNorm",
+  "seed": 42,
+  "config": {
+    "run": "A1",
+    "parent": "A0",
+    "change": "add BatchNorm",
+    "model": "baseline_cnn_bn",
+    "pretrained": false,
+    "seed": 42,
+    "batch_size": 128,
+    "lr": 0.001,
+    "weight_decay": 0.01,
+    "epochs": 60,
+    "patience": 10,
+    "dropout": 0.0,
+    "standard_aug": false,
+    "night_aug": false,
+    "scheduler": "none",
+    "outlier_exposure": false,
+    "logit_norm": false,
+    "use_class_weights": "auto"
+  },
+  "class_weights": {
+    "ratio": 2.2392638036809815,
+    "threshold": 2.0,
+    "applied": true,
+    "weights": {
+      "cow": 0.7121,
+      "buffalo": 1.1155,
+      "goat": 1.0623,
+      "sheep": 0.8781,
+      "horse": 0.8664,
+      "pig": 1.5945,
+      "dog": 0.8932,
+      "cat": 0.8973,
+      "chicken": 0.9808
+    }
+  },
+  "epochs_ran": 16,
+  "best_epoch": 6,
+  "train_sec": 227.82,
+  "device": "cuda",
+  "val": {
+    "loss": 1.6420966386795044,
+    "accuracy": 0.4462809917355372,
+    "macro_f1": 0.43728302219949444,
+    "per_class": {
+      "cow": {
+        "precision": 0.38095238095238093,
+        "recall": 0.6127659574468085,
+        "f1": 0.4698205546492659,
+        "support": 235
+      },
+      "buffalo": {
+        "precision": 0.532258064516129,
+        "recall": 0.66,
+        "f1": 0.5892857142857143,
+        "support": 150
+      },
+      "goat": {
+        "precision": 0.35918367346938773,
+        "recall": 0.5605095541401274,
+        "f1": 0.43781094527363185,
+        "support": 157
+      },
+      "sheep": {
+        "precision": 0.5733333333333334,
+        "recall": 0.22631578947368422,
+        "f1": 0.32452830188679244,
+        "support": 190
+      },
+      "horse": {
+        "precision": 0.7291666666666666,
+        "recall": 0.18134715025906736,
+        "f1": 0.29045643153526973,
+        "support": 193
+      },
+      "pig": {
+        "precision": 0.23236514522821577,
+        "recall": 0.5333333333333333,
+        "f1": 0.3236994219653179,
+        "support": 105
+      },
+      "dog": {
+        "precision": 0.43103448275862066,
+        "recall": 0.26737967914438504,
+        "f1": 0.33003300330033003,
+        "support": 187
+      },
+      "cat": {
+        "precision": 0.5921787709497207,
+        "recall": 0.5698924731182796,
+        "f1": 0.5808219178082191,
+        "support": 186
+      },
+      "chicken": {
+        "precision": 0.7714285714285715,
+        "recall": 0.4764705882352941,
+        "f1": 0.5890909090909091,
+        "support": 170
+      }
+    },
+    "confusion_matrix": [
+      [
+        144,
+        15,
+        32,
+        4,
+        5,
+        21,
+        7,
+        3,
+        4
+      ],
+      [
+        8,
+        99,
+        11,
+        2,
+        2,
+        26,
+        0,
+        2,
+        0
+      ],
+      [
+        14,
+        17,
+        88,
+        3,
+        2,
+        18,
+        10,
+        4,
+        1
+      ],
+      [
+        46,
+        13,
+        38,
+        43,
+        2,
+        33,
+        9,
+        3,
+        3
+      ],
+      [
+        100,
+        13,
+        9,
+        5,
+        35,
+        21,
+        4,
+        4,
+        2
+      ],
+      [
+        6,
+        10,
+        10,
+        4,
+        1,
+        56,
+        4,
+        11,
+        3
+      ],
+      [
+        37,
+        8,
+        23,
+        5,
+        1,
+        26,
+        50,
+        34,
+        3
+      ],
+      [
+        12,
+        6,
+        13,
+        4,
+        0,
+        19,
+        18,
+        106,
+        8
+      ],
+      [
+        11,
+        5,
+        21,
+        5,
+        0,
+        21,
+        14,
+        12,
+        81
+      ]
+    ]
+  },
+  "night_val": {
+    "loss": 2.6689815521240234,
+    "accuracy": 0.2294977749523204,
+    "macro_f1": 0.18370054560316917
+  },
+  "open_set_val_vs_tune": {
+    "temperature": 1.4325090809095686,
+    "nll_before": 1.6420966716314105,
+    "nll_after": 1.5894477820946962,
+    "ece_before": 0.06558117019450324,
+    "ece_after": 0.03359749506287584,
+    "budget": 0.1,
+    "best_method": "cosine",
+    "methods": {
+      "msp": {
+        "temperature": 1.0,
+        "auroc": 0.6163153871669211,
+        "tau": 0.2741839153118492,
+        "val_record_rate": 0.10044500953591863,
+        "miss_rate": 0.8066704352741662,
+        "per_class_tau_miss_rate": 0.8253250423968344,
+        "fpr_at_95tpr": 0.8734901462174189
+      },
+      "temp_msp": {
+        "temperature": 1.4325090809095686,
+        "auroc": 0.6237112494371346,
+        "tau": 0.22599561591871123,
+        "val_record_rate": 0.10044500953591863,
+        "miss_rate": 0.8032786885245902,
+        "per_class_tau_miss_rate": 0.8202374222724703,
+        "fpr_at_95tpr": 0.8804831532104259
+      },
+      "max_logit": {
+        "temperature": 1.0,
+        "auroc": 0.6198003907804001,
+        "tau": 0.7227539062500001,
+        "val_record_rate": 0.10044500953591863,
+        "miss_rate": 0.8202374222724703,
+        "per_class_tau_miss_rate": 0.8287167891464104,
+        "fpr_at_95tpr": 0.9040050858232677
+      },
+      "energy": {
+        "temperature": 1.0,
+        "auroc": 0.6109686603031584,
+        "tau": 1.9695387294135827,
+        "val_record_rate": 0.10044500953591863,
+        "miss_rate": 0.8535895986433013,
+        "per_class_tau_miss_rate": 0.8383267382702092,
+        "fpr_at_95tpr": 0.905276541640178
+      },
+      "cosine": {
+        "temperature": 1.0,
+        "auroc": 0.631893416209157,
+        "tau": 0.8061656162518607,
+        "val_record_rate": 0.10044500953591863,
+        "miss_rate": 0.7931034482758621,
+        "per_class_tau_miss_rate": 0.8049745618993782,
+        "fpr_at_95tpr": 0.8906547997457088
+      }
+    }
+  },
+  "limits": {
+    "input_shape": [
+      1,
+      3,
+      128,
+      128
+    ],
+    "params": 395913,
+    "extra_params": 0,
+    "raw_bytes": 1587660,
+    "legacy_bytes": 1592187,
+    "zip_stored_bytes": 1598324,
+    "state_dict_bytes": 1598324,
+    "state_dict_mib": 1.5242805480957031,
+    "file_bytes": 1598131,
+    "file_mib": 1.5240964889526367,
+    "macs": 63113472,
+    "checks": {
+      "input_size": true,
+      "params": true,
+      "state_dict_bytes": true,
+      "macs": true,
+      "file_bytes": true
+    },
+    "passed": true,
+    "cpu": {
+      "cpu_name": "x86_64",
+      "warmup": 20,
+      "runs": 200,
+      "mean_ms": 4.479100450005262,
+      "median_ms": 4.360675000043557,
+      "p95_ms": 4.90696570016098
+    }
+  }
+}

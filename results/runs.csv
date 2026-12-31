@@ -1,2 +1,14 @@
 run,parent,change,seed,params,MiB,MACs,CPU_ms,val_accuracy,val_macro_f1,night_val_macro_f1,tune_auroc,tune_miss_rate,score_type,tau,best_epoch,epochs_ran,config_path
 A0,none,"BaselineCNN, no augmentation",42,394921,1.51,63113472,4.218,0.4882,0.4877,0.2367,0.6632,0.7942,cosine,0.74325,26,36,configs/a0_seed42.json
+A0,none,"BaselineCNN, no augmentation",43,394921,1.51,63113472,5.753,0.4933,0.4922,0.1906,0.6648,0.7784,cosine,0.78788,24,34,configs/a0_seed43.json
+A0,none,"BaselineCNN, no augmentation",44,394921,1.51,63113472,4.382,0.4978,0.4932,0.2319,0.6814,0.7422,cosine,0.75303,28,38,configs/a0_seed44.json
+A1,A0,add BatchNorm,42,395913,1.524,63113472,4.479,0.4463,0.4373,0.1837,0.6319,0.7931,cosine,0.80617,6,16,configs/a1_seed42.json
+A2,A0,"standard augmentation (RandomResizedCrop 0.5-1.0, HFlip, ColorJitter)",42,394921,1.51,63113472,4.053,0.4921,0.4858,0.28,0.6489,0.8101,temp_msp,0.23486,54,60,configs/a2_seed42.json
+A3,A0,night augmentation (p=0.4),42,394921,1.51,63113472,5.541,0.4984,0.4912,0.3461,0.6665,0.7824,cosine,0.77991,31,41,configs/a3_seed42.json
+A4,A3,cosine LR schedule with 3-epoch warm-up,42,394921,1.51,63113472,4.037,0.5099,0.5075,0.3557,0.6731,0.7281,cosine,0.77307,38,48,configs/a4_seed42.json
+A5,A4,architecture -> EdgeNet (depthwise-separable + residual + SE),42,609437,2.41,41720448,9.972,0.3846,0.3813,0.2658,0.576,0.8587,temp_msp,0.19898,9,19,configs/a5_seed42.json
+B1,A4,"architecture -> slim MobileNetV3-Small, random init",42,932201,3.671,18239552,6.659,0.3617,0.353,0.2207,0.5712,0.8689,temp_msp,0.18334,11,21,configs/b1_seed42.json
+B2,B1,"ImageNet weights + 2-stage fine-tuning (3 ep head-only, <=20 ep full, backbone lr 1e-4, head lr 1e-3)",42,932201,3.671,18239552,6.738,0.686,0.6808,0.5815,0.721,0.7145,cosine,0.51031,22,23,configs/b2_seed42.json
+C1,B2,outlier exposure (weight=0.5 on exposure pool),42,932201,3.671,18239552,9.003,0.6739,0.6678,0.5713,0.7056,0.697,cosine,0.47091,23,23,configs/c1_seed42.json
+C1,B2,outlier exposure (weight=0.5 on exposure pool),43,932201,3.671,18239552,7.113,0.6682,0.6633,0.5689,0.7111,0.7914,msp,0.25843,14,23,configs/c1_seed43.json
+C1,B2,outlier exposure (weight=0.5 on exposure pool),44,932201,3.671,18239552,6.65,0.6764,0.6709,0.5756,0.7048,0.7049,cosine,0.47569,18,23,configs/c1_seed44.json

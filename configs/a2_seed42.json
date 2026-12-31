@@ -1,8 +1,8 @@
 {
   "run": "A2",
-  "parent": "A1",
+  "parent": "A0",
   "change": "standard augmentation (RandomResizedCrop 0.5-1.0, HFlip, ColorJitter)",
-  "model": "baseline_cnn_bn",
+  "model": "baseline_cnn",
   "pretrained": false,
   "seed": 42,
   "batch_size": 128,

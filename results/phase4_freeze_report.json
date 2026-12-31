@@ -1,0 +1,516 @@
+{
+  "selected_run": "C1_seed44",
+  "selection_rule": "PLAN.md section 7: among eligible seed=42 runs within 2 pts of best val_macro_f1 (B2=0.6808), C1 had lowest tune_miss@10% (0.6970 vs 0.7145); among C1 seeds 42/43/44, C1_seed44 had highest val_macro_f1 (0.6709).",
+  "score_comparison": {
+    "a0_seed42": {
+      "val_macro_f1": 0.4876694212356377,
+      "night_val_macro_f1": 0.23665507400670135,
+      "temperature": 1.9403960965385059,
+      "nll_before": 1.6491619145030985,
+      "nll_after": 1.4543246519320399,
+      "ece_before": 0.14259847689889404,
+      "ece_after": 0.03259205723539841,
+      "best_method": "cosine",
+      "methods": {
+        "msp": {
+          "temperature": 1.0,
+          "auroc": 0.6032799103871616,
+          "tau": 0.31220108971536803,
+          "val_record_rate": 0.10044500953591863,
+          "miss_rate": 0.858111927642736,
+          "per_class_tau_miss_rate": 0.8535895986433013,
+          "fpr_at_95tpr": 0.845518118245391
+        },
+        "temp_msp": {
+          "temperature": 1.9403960965385059,
+          "auroc": 0.6155538792878841,
+          "tau": 0.2187169841163213,
+          "val_record_rate": 0.10044500953591863,
+          "miss_rate": 0.8434143583945732,
+          "per_class_tau_miss_rate": 0.8428490672696438,
+          "fpr_at_95tpr": 0.8461538461538461
+        },
+        "max_logit": {
+          "temperature": 1.0,
+          "auroc": 0.6285990590939458,
+          "tau": 0.5990047097206116,
+          "val_record_rate": 0.10044500953591863,
+          "miss_rate": 0.8321085358959864,
+          "per_class_tau_miss_rate": 0.8349349915206331,
+          "fpr_at_95tpr": 0.8461538461538461
+        },
+        "energy": {
+          "temperature": 1.0,
+          "auroc": 0.6341797367029908,
+          "tau": 1.7058372147412586,
+          "val_record_rate": 0.10044500953591863,
+          "miss_rate": 0.8292820802713398,
+          "per_class_tau_miss_rate": 0.8383267382702092,
+          "fpr_at_95tpr": 0.8537825810553084
+        },
+        "cosine": {
+          "temperature": 1.0,
+          "auroc": 0.6631637543811859,
+          "tau": 0.7432546291897368,
+          "val_record_rate": 0.10044500953591863,
+          "miss_rate": 0.7942340305257207,
+          "per_class_tau_miss_rate": 0.7834934991520633,
+          "fpr_at_95tpr": 0.8506039415130324
+        }
+      }
+    },
+    "a4_seed42": {
+      "val_macro_f1": 0.5075269825114044,
+      "night_val_macro_f1": 0.35567428449346955,
+      "temperature": 2.0619790998172762,
+      "nll_before": 1.649014256015243,
+      "nll_after": 1.3998052773347511,
+      "ece_before": 0.16934630643821083,
+      "ece_after": 0.038400961078373694,
+      "best_method": "cosine",
+      "methods": {
+        "msp": {
+          "temperature": 1.0,
+          "auroc": 0.6148027931778381,
+          "tau": 0.3575232486165143,
+          "val_record_rate": 0.10044500953591863,
+          "miss_rate": 0.8428490672696438,
+          "per_class_tau_miss_rate": 0.8439796495195026,
+          "fpr_at_95tpr": 0.8328035600762873
+        },
+        "temp_msp": {
+          "temperature": 2.0619790998172762,
+          "auroc": 0.6250905166574009,
+          "tau": 0.23772572631747466,
+          "val_record_rate": 0.10044500953591863,
+          "miss_rate": 0.8332391181458451,
+          "per_class_tau_miss_rate": 0.8405879027699266,
+          "fpr_at_95tpr": 0.821360457724094
+        },
+        "max_logit": {
+          "temperature": 1.0,
+          "auroc": 0.6206355697850636,
+          "tau": 0.1340820312500003,
+          "val_record_rate": 0.10044500953591863,
+          "miss_rate": 0.8795929903900509,
+          "per_class_tau_miss_rate": 0.858111927642736,
+          "fpr_at_95tpr": 0.8378893833439288
+        },
+        "energy": {
+          "temperature": 1.0,
+          "auroc": 0.6168968500023538,
+          "tau": 1.1329522050268748,
+          "val_record_rate": 0.10044500953591863,
+          "miss_rate": 0.8722442057659695,
+          "per_class_tau_miss_rate": 0.8626342566421707,
+          "fpr_at_95tpr": 0.8391608391608392
+        },
+        "cosine": {
+          "temperature": 1.0,
+          "auroc": 0.6731079188553879,
+          "tau": 0.7730715037800876,
+          "val_record_rate": 0.10044500953591863,
+          "miss_rate": 0.7280949689089882,
+          "per_class_tau_miss_rate": 0.7410966647823629,
+          "fpr_at_95tpr": 0.859504132231405
+        }
+      }
+    },
+    "b2_seed42": {
+      "val_macro_f1": 0.6808196998274507,
+      "night_val_macro_f1": 0.5814594054905573,
+      "temperature": 1.281975723512245,
+      "nll_before": 0.9134747262374688,
+      "nll_after": 0.8888740717188355,
+      "ece_before": 0.0636936565088258,
+      "ece_after": 0.026324115443707278,
+      "best_method": "cosine",
+      "methods": {
+        "msp": {
+          "temperature": 1.0,
+          "auroc": 0.7120688038001364,
+          "tau": 0.39870444284641765,
+          "val_record_rate": 0.10044500953591863,
+          "miss_rate": 0.7654041831543245,
+          "per_class_tau_miss_rate": 0.7721876766534765,
+          "fpr_at_95tpr": 0.670057215511761
+        },
+        "temp_msp": {
+          "temperature": 1.281975723512245,
+          "auroc": 0.7179233223737053,
+          "tau": 0.3409061846692537,
+          "val_record_rate": 0.10044500953591863,
+          "miss_rate": 0.7631430186546071,
+          "per_class_tau_miss_rate": 0.7665347654041832,
+          "fpr_at_95tpr": 0.6656071201525747
+        },
+        "max_logit": {
+          "temperature": 1.0,
+          "auroc": 0.7150291252506166,
+          "tau": 1.2140625,
+          "val_record_rate": 0.10044500953591863,
+          "miss_rate": 0.789711701526286,
+          "per_class_tau_miss_rate": 0.789711701526286,
+          "fpr_at_95tpr": 0.64907819453274
+        },
+        "energy": {
+          "temperature": 1.0,
+          "auroc": 0.7074246479149094,
+          "tau": 2.0283008660000585,
+          "val_record_rate": 0.10044500953591863,
+          "miss_rate": 0.8072357263990956,
+          "per_class_tau_miss_rate": 0.8162803843979649,
+          "fpr_at_95tpr": 0.6478067387158296
+        },
+        "cosine": {
+          "temperature": 1.0,
+          "auroc": 0.720980135030189,
+          "tau": 0.5103137641043539,
+          "val_record_rate": 0.10044500953591863,
+          "miss_rate": 0.714527981910684,
+          "per_class_tau_miss_rate": 0.7303561334087055,
+          "fpr_at_95tpr": 0.733630006357279
+        }
+      }
+    },
+    "c1_seed42": {
+      "val_macro_f1": 0.6677868159061281,
+      "night_val_macro_f1": 0.5713196519748609,
+      "temperature": 0.6470552890751905,
+      "nll_before": 1.0242646754520168,
+      "nll_after": 0.9522442553630454,
+      "ece_before": 0.12858719401640237,
+      "ece_after": 0.016603974489996287,
+      "best_method": "cosine",
+      "methods": {
+        "msp": {
+          "temperature": 1.0,
+          "auroc": 0.7054793708270248,
+          "tau": 0.24035039015886003,
+          "val_record_rate": 0.10044500953591863,
+          "miss_rate": 0.8038439796495195,
+          "per_class_tau_miss_rate": 0.8185415488976823,
+          "fpr_at_95tpr": 0.6853146853146853
+        },
+        "temp_msp": {
+          "temperature": 0.6470552890751905,
+          "auroc": 0.7010770718566597,
+          "tau": 0.31280697153973724,
+          "val_record_rate": 0.10044500953591863,
+          "miss_rate": 0.7998869417750142,
+          "per_class_tau_miss_rate": 0.819672131147541,
+          "fpr_at_95tpr": 0.6872218690400509
+        },
+        "max_logit": {
+          "temperature": 1.0,
+          "auroc": 0.6945720911495104,
+          "tau": 0.6820312500000001,
+          "val_record_rate": 0.10044500953591863,
+          "miss_rate": 0.8044092707744488,
+          "per_class_tau_miss_rate": 0.8111927642736009,
+          "fpr_at_95tpr": 0.6961220597584233
+        },
+        "energy": {
+          "temperature": 1.0,
+          "auroc": 0.6671348077381275,
+          "tau": 2.0137070365041025,
+          "val_record_rate": 0.10044500953591863,
+          "miss_rate": 0.8162803843979649,
+          "per_class_tau_miss_rate": 0.819672131147541,
+          "fpr_at_95tpr": 0.7101080737444374
+        },
+        "cosine": {
+          "temperature": 1.0,
+          "auroc": 0.7055652605783651,
+          "tau": 0.47090513156281805,
+          "val_record_rate": 0.10044500953591863,
+          "miss_rate": 0.6970039570378745,
+          "per_class_tau_miss_rate": 0.7410966647823629,
+          "fpr_at_95tpr": 0.77177368086459
+        }
+      }
+    },
+    "c1_seed43": {
+      "val_macro_f1": 0.6632550273886044,
+      "night_val_macro_f1": 0.5688679829590308,
+      "temperature": 0.7069355388167418,
+      "nll_before": 0.9955222413449185,
+      "nll_after": 0.9491380031671571,
+      "ece_before": 0.09494674939203844,
+      "ece_after": 0.016361043681297496,
+      "best_method": "msp",
+      "methods": {
+        "msp": {
+          "temperature": 1.0,
+          "auroc": 0.7110571734653136,
+          "tau": 0.2584300721440751,
+          "val_record_rate": 0.10044500953591863,
+          "miss_rate": 0.791407574901074,
+          "per_class_tau_miss_rate": 0.7817976257772753,
+          "fpr_at_95tpr": 0.6846789574062301
+        },
+        "temp_msp": {
+          "temperature": 0.7069355388167418,
+          "auroc": 0.7071748848304684,
+          "tau": 0.31936344671391353,
+          "val_record_rate": 0.10044500953591863,
+          "miss_rate": 0.7919728660260034,
+          "per_class_tau_miss_rate": 0.781232334652346,
+          "fpr_at_95tpr": 0.6929434202161475
+        },
+        "max_logit": {
+          "temperature": 1.0,
+          "auroc": 0.6994990722828741,
+          "tau": 0.5764648437500001,
+          "val_record_rate": 0.10044500953591863,
+          "miss_rate": 0.79479932165065,
+          "per_class_tau_miss_rate": 0.7987563595251554,
+          "fpr_at_95tpr": 0.6993006993006993
+        },
+        "energy": {
+          "temperature": 1.0,
+          "auroc": 0.6688508059082087,
+          "tau": 1.8129588976013193,
+          "val_record_rate": 0.10044500953591863,
+          "miss_rate": 0.8191068400226117,
+          "per_class_tau_miss_rate": 0.819672131147541,
+          "fpr_at_95tpr": 0.7260012714558169
+        },
+        "cosine": {
+          "temperature": 1.0,
+          "auroc": 0.7064863293343688,
+          "tau": 0.5009174825970183,
+          "val_record_rate": 0.10044500953591863,
+          "miss_rate": 0.7139626907857547,
+          "per_class_tau_miss_rate": 0.7501413227812324,
+          "fpr_at_95tpr": 0.7679593134138589
+        }
+      }
+    },
+    "c1_seed44": {
+      "val_macro_f1": 0.6708618046877375,
+      "night_val_macro_f1": 0.5755839829314712,
+      "temperature": 0.6718857541319414,
+      "nll_before": 1.0121975617872112,
+      "nll_after": 0.951893752231545,
+      "ece_before": 0.11856401860443239,
+      "ece_after": 0.023888152058841136,
+      "best_method": "cosine",
+      "methods": {
+        "msp": {
+          "temperature": 1.0,
+          "auroc": 0.7028850690909378,
+          "tau": 0.24747047876164124,
+          "val_record_rate": 0.10044500953591863,
+          "miss_rate": 0.7981910684002261,
+          "per_class_tau_miss_rate": 0.8038439796495195,
+          "fpr_at_95tpr": 0.6910362364907819
+        },
+        "temp_msp": {
+          "temperature": 0.6718857541319414,
+          "auroc": 0.6994088700753996,
+          "tau": 0.3158043795814705,
+          "val_record_rate": 0.10044500953591863,
+          "miss_rate": 0.7919728660260034,
+          "per_class_tau_miss_rate": 0.8106274731486716,
+          "fpr_at_95tpr": 0.7018436109345201
+        },
+        "max_logit": {
+          "temperature": 1.0,
+          "auroc": 0.6844716001404423,
+          "tau": 0.67685546875,
+          "val_record_rate": 0.10044500953591863,
+          "miss_rate": 0.8162803843979649,
+          "per_class_tau_miss_rate": 0.8162803843979649,
+          "fpr_at_95tpr": 0.7050222504767959
+        },
+        "energy": {
+          "temperature": 1.0,
+          "auroc": 0.6509055978196222,
+          "tau": 1.96307233295696,
+          "val_record_rate": 0.10044500953591863,
+          "miss_rate": 0.8507631430186546,
+          "per_class_tau_miss_rate": 0.8400226116449971,
+          "fpr_at_95tpr": 0.715829624920534
+        },
+        "cosine": {
+          "temperature": 1.0,
+          "auroc": 0.7048382523484019,
+          "tau": 0.47568586666296775,
+          "val_record_rate": 0.10044500953591863,
+          "miss_rate": 0.7049180327868853,
+          "per_class_tau_miss_rate": 0.751271905031091,
+          "fpr_at_95tpr": 0.7774952320406866
+        }
+      }
+    }
+  },
+  "recomputed_selected_open_set": {
+    "temperature": 0.6727174008972631,
+    "nll_before": 1.0110076536308394,
+    "nll_after": 0.9509953473675316,
+    "ece_before": 0.11332362672559215,
+    "ece_after": 0.03567464497426201,
+    "budget": 0.1,
+    "best_method": "cosine",
+    "methods": {
+      "msp": {
+        "temperature": 1.0,
+        "auroc": 0.7034694068971267,
+        "tau": 0.24812619923519952,
+        "val_record_rate": 0.10044500953591863,
+        "miss_rate": 0.7942340305257207,
+        "per_class_tau_miss_rate": 0.8032786885245902,
+        "fpr_at_95tpr": 0.6910362364907819
+      },
+      "temp_msp": {
+        "temperature": 0.6727174008972631,
+        "auroc": 0.700091675629987,
+        "tau": 0.31385928682209546,
+        "val_record_rate": 0.10044500953591863,
+        "miss_rate": 0.7976257772752968,
+        "per_class_tau_miss_rate": 0.8049745618993782,
+        "fpr_at_95tpr": 0.7018436109345201
+      },
+      "max_logit": {
+        "temperature": 1.0,
+        "auroc": 0.6850861251395709,
+        "tau": 0.6774779558181763,
+        "val_record_rate": 0.10044500953591863,
+        "miss_rate": 0.8168456755228943,
+        "per_class_tau_miss_rate": 0.8111927642736009,
+        "fpr_at_95tpr": 0.7094723458359822
+      },
+      "energy": {
+        "temperature": 1.0,
+        "auroc": 0.6516782462103393,
+        "tau": 1.9636511677320032,
+        "val_record_rate": 0.10044500953591863,
+        "miss_rate": 0.8445449406444319,
+        "per_class_tau_miss_rate": 0.8462408140192199,
+        "fpr_at_95tpr": 0.7183725365543547
+      },
+      "cosine": {
+        "temperature": 1.0,
+        "auroc": 0.7051020309152792,
+        "tau": 0.47868072941132084,
+        "val_record_rate": 0.10044500953591863,
+        "miss_rate": 0.6975692481628039,
+        "per_class_tau_miss_rate": 0.7557942340305257,
+        "fpr_at_95tpr": 0.7768595041322314
+      }
+    }
+  },
+  "budget_tradeoff": {
+    "budgets": [
+      {
+        "budget": 0.01,
+        "tau": 0.25536324185912507,
+        "val_record_rate": 0.010171646535282899,
+        "tune_miss_rate": 0.9587337478801583
+      },
+      {
+        "budget": 0.05,
+        "tau": 0.3861849211836144,
+        "val_record_rate": 0.050222504767959315,
+        "tune_miss_rate": 0.8569813453928773
+      },
+      {
+        "budget": 0.1,
+        "tau": 0.47868072941132084,
+        "val_record_rate": 0.10044500953591863,
+        "tune_miss_rate": 0.6975692481628039
+      },
+      {
+        "budget": 0.2,
+        "tau": 0.5448302852750219,
+        "val_record_rate": 0.20025429116338206,
+        "tune_miss_rate": 0.5387224420576597
+      }
+    ]
+  },
+  "limits_pt": {
+    "input_shape": [
+      1,
+      3,
+      128,
+      128
+    ],
+    "params": 937385,
+    "extra_params": 5184,
+    "raw_bytes": 3777524,
+    "legacy_bytes": 3813983,
+    "zip_stored_bytes": 3848923,
+    "state_dict_bytes": 3848923,
+    "state_dict_mib": 3.670619010925293,
+    "file_bytes": 3859943,
+    "file_mib": 3.68112850189209,
+    "macs": 18239552,
+    "checks": {
+      "input_size": true,
+      "params": true,
+      "state_dict_bytes": true,
+      "macs": true,
+      "file_bytes": true
+    },
+    "passed": true
+  },
+  "limits_onnx": {
+    "input_shape": [
+      1,
+      3,
+      128,
+      128
+    ],
+    "params": 937385,
+    "extra_params": 5184,
+    "raw_bytes": 3777524,
+    "legacy_bytes": 3813983,
+    "zip_stored_bytes": 3848923,
+    "state_dict_bytes": 3848923,
+    "state_dict_mib": 3.670619010925293,
+    "file_bytes": 3738467,
+    "file_mib": 3.565279960632324,
+    "macs": 18239552,
+    "checks": {
+      "input_size": true,
+      "params": true,
+      "state_dict_bytes": true,
+      "macs": true,
+      "file_bytes": true
+    },
+    "passed": true
+  },
+  "mac_cross_check": {
+    "src_limits": 18239552,
+    "thop": 19267448,
+    "ptflops": 19678257
+  },
+  "latency": {
+    "cpu_name": "13th Gen Intel(R) Core(TM) i7-13620H",
+    "threads": 1,
+    "batch_size": 1,
+    "warmup": 20,
+    "runs": 200,
+    "preprocess_ms": {
+      "mean_ms": 3.604,
+      "median_ms": 3.46,
+      "p95_ms": 4.537
+    },
+    "pytorch_forward_ms": {
+      "mean_ms": 4.248,
+      "median_ms": 3.947,
+      "p95_ms": 5.744
+    },
+    "onnx_forward_ms": {
+      "mean_ms": 0.977,
+      "median_ms": 0.891,
+      "p95_ms": 1.296
+    },
+    "end_to_end_onnx_ms": {
+      "mean_ms": 4.557,
+      "median_ms": 4.456,
+      "p95_ms": 5.42
+    }
+  }
+}

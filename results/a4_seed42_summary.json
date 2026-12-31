@@ -1,0 +1,305 @@
+{
+  "run": "A4",
+  "parent": "A3",
+  "change": "cosine LR schedule with 3-epoch warm-up",
+  "seed": 42,
+  "config": {
+    "run": "A4",
+    "parent": "A3",
+    "change": "cosine LR schedule with 3-epoch warm-up",
+    "model": "baseline_cnn",
+    "pretrained": false,
+    "seed": 42,
+    "batch_size": 128,
+    "lr": 0.001,
+    "weight_decay": 0.01,
+    "epochs": 60,
+    "patience": 10,
+    "dropout": 0.0,
+    "standard_aug": false,
+    "night_aug": true,
+    "scheduler": "cosine",
+    "outlier_exposure": false,
+    "logit_norm": false,
+    "use_class_weights": "auto",
+    "night_prob": 0.4,
+    "warmup_epochs": 3
+  },
+  "class_weights": {
+    "ratio": 2.2392638036809815,
+    "threshold": 2.0,
+    "applied": true,
+    "weights": {
+      "cow": 0.7121,
+      "buffalo": 1.1155,
+      "goat": 1.0623,
+      "sheep": 0.8781,
+      "horse": 0.8664,
+      "pig": 1.5945,
+      "dog": 0.8932,
+      "cat": 0.8973,
+      "chicken": 0.9808
+    }
+  },
+  "epochs_ran": 48,
+  "best_epoch": 38,
+  "train_sec": 860.63,
+  "device": "cuda",
+  "val": {
+    "loss": 1.6490143537521362,
+    "accuracy": 0.5098537825810553,
+    "macro_f1": 0.5075269825114044,
+    "per_class": {
+      "cow": {
+        "precision": 0.5096153846153846,
+        "recall": 0.451063829787234,
+        "f1": 0.4785553047404063,
+        "support": 235
+      },
+      "buffalo": {
+        "precision": 0.5808383233532934,
+        "recall": 0.6466666666666666,
+        "f1": 0.61198738170347,
+        "support": 150
+      },
+      "goat": {
+        "precision": 0.49162011173184356,
+        "recall": 0.5605095541401274,
+        "f1": 0.5238095238095238,
+        "support": 157
+      },
+      "sheep": {
+        "precision": 0.48466257668711654,
+        "recall": 0.41578947368421054,
+        "f1": 0.4475920679886686,
+        "support": 190
+      },
+      "horse": {
+        "precision": 0.49767441860465117,
+        "recall": 0.5544041450777202,
+        "f1": 0.5245098039215687,
+        "support": 193
+      },
+      "pig": {
+        "precision": 0.2868217054263566,
+        "recall": 0.3523809523809524,
+        "f1": 0.3162393162393162,
+        "support": 105
+      },
+      "dog": {
+        "precision": 0.42,
+        "recall": 0.44919786096256686,
+        "f1": 0.43410852713178294,
+        "support": 187
+      },
+      "cat": {
+        "precision": 0.5680473372781065,
+        "recall": 0.5161290322580645,
+        "f1": 0.5408450704225352,
+        "support": 186
+      },
+      "chicken": {
+        "precision": 0.7552447552447552,
+        "recall": 0.6352941176470588,
+        "f1": 0.6900958466453674,
+        "support": 170
+      }
+    },
+    "confusion_matrix": [
+      [
+        106,
+        11,
+        19,
+        21,
+        44,
+        6,
+        18,
+        5,
+        5
+      ],
+      [
+        5,
+        97,
+        12,
+        9,
+        7,
+        14,
+        4,
+        1,
+        1
+      ],
+      [
+        11,
+        12,
+        88,
+        15,
+        4,
+        8,
+        16,
+        2,
+        1
+      ],
+      [
+        25,
+        11,
+        21,
+        79,
+        22,
+        14,
+        7,
+        7,
+        4
+      ],
+      [
+        25,
+        12,
+        5,
+        10,
+        107,
+        7,
+        14,
+        4,
+        9
+      ],
+      [
+        8,
+        11,
+        8,
+        10,
+        6,
+        37,
+        9,
+        13,
+        3
+      ],
+      [
+        15,
+        5,
+        6,
+        10,
+        16,
+        13,
+        84,
+        30,
+        8
+      ],
+      [
+        10,
+        6,
+        8,
+        6,
+        5,
+        18,
+        33,
+        96,
+        4
+      ],
+      [
+        3,
+        2,
+        12,
+        3,
+        4,
+        12,
+        15,
+        11,
+        108
+      ]
+    ]
+  },
+  "night_val": {
+    "loss": 2.013450860977173,
+    "accuracy": 0.35982199618563254,
+    "macro_f1": 0.35567428449346955
+  },
+  "open_set_val_vs_tune": {
+    "temperature": 2.0619790998172762,
+    "nll_before": 1.649014256015243,
+    "nll_after": 1.3998052773347511,
+    "ece_before": 0.16934630643821083,
+    "ece_after": 0.038400961078373694,
+    "budget": 0.1,
+    "best_method": "cosine",
+    "methods": {
+      "msp": {
+        "temperature": 1.0,
+        "auroc": 0.6148027931778381,
+        "tau": 0.3575232486165143,
+        "val_record_rate": 0.10044500953591863,
+        "miss_rate": 0.8428490672696438,
+        "per_class_tau_miss_rate": 0.8439796495195026,
+        "fpr_at_95tpr": 0.8328035600762873
+      },
+      "temp_msp": {
+        "temperature": 2.0619790998172762,
+        "auroc": 0.6250905166574009,
+        "tau": 0.23772572631747466,
+        "val_record_rate": 0.10044500953591863,
+        "miss_rate": 0.8332391181458451,
+        "per_class_tau_miss_rate": 0.8405879027699266,
+        "fpr_at_95tpr": 0.821360457724094
+      },
+      "max_logit": {
+        "temperature": 1.0,
+        "auroc": 0.6206355697850636,
+        "tau": 0.1340820312500003,
+        "val_record_rate": 0.10044500953591863,
+        "miss_rate": 0.8795929903900509,
+        "per_class_tau_miss_rate": 0.858111927642736,
+        "fpr_at_95tpr": 0.8378893833439288
+      },
+      "energy": {
+        "temperature": 1.0,
+        "auroc": 0.6168968500023538,
+        "tau": 1.1329522050268748,
+        "val_record_rate": 0.10044500953591863,
+        "miss_rate": 0.8722442057659695,
+        "per_class_tau_miss_rate": 0.8626342566421707,
+        "fpr_at_95tpr": 0.8391608391608392
+      },
+      "cosine": {
+        "temperature": 1.0,
+        "auroc": 0.6731079188553879,
+        "tau": 0.7730715037800876,
+        "val_record_rate": 0.10044500953591863,
+        "miss_rate": 0.7280949689089882,
+        "per_class_tau_miss_rate": 0.7410966647823629,
+        "fpr_at_95tpr": 0.859504132231405
+      }
+    }
+  },
+  "limits": {
+    "input_shape": [
+      1,
+      3,
+      128,
+      128
+    ],
+    "params": 394921,
+    "extra_params": 0,
+    "raw_bytes": 1579684,
+    "legacy_bytes": 1581315,
+    "zip_stored_bytes": 1583615,
+    "state_dict_bytes": 1583615,
+    "state_dict_mib": 1.5102529525756836,
+    "file_bytes": 1584073,
+    "file_mib": 1.5106897354125977,
+    "macs": 63113472,
+    "checks": {
+      "input_size": true,
+      "params": true,
+      "state_dict_bytes": true,
+      "macs": true,
+      "file_bytes": true
+    },
+    "passed": true,
+    "cpu": {
+      "cpu_name": "x86_64",
+      "warmup": 20,
+      "runs": 200,
+      "mean_ms": 4.036562429982951,
+      "median_ms": 4.000398500011215,
+      "p95_ms": 4.418946450596195
+    }
+  }
+}
